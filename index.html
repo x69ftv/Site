@@ -41,9 +41,16 @@
       overflow-x: hidden;
     }
 
-    /* Header & Kinetic Astrolabe Banner */
+    /* Hide native radio inputs for zero-JS guaranteed tab switching */
+    .tab-radio {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Header & Minimalist Self-Drawing Astrolabe Banner */
     header {
-      margin-bottom: 48px;
+      margin-bottom: 44px;
       position: relative;
       z-index: 2;
     }
@@ -51,11 +58,9 @@
     .banner-wrap {
       width: 100%;
       max-width: 380px;
-      height: 104px;
-      margin-bottom: 24px;
-      cursor: pointer;
+      height: 100px;
+      margin-bottom: 22px;
       user-select: none;
-      -webkit-tap-highlight-color: transparent;
     }
 
     .banner-svg {
@@ -96,11 +101,6 @@
     @keyframes dustFloat {
       from { transform: translate(0px, 0px); }
       to { transform: translate(3px, -4px); }
-    }
-
-    .banner-wrap.replay .draw-line {
-      animation: none;
-      stroke-dashoffset: 500;
     }
 
     .identity-row {
@@ -171,113 +171,163 @@
     .status-dot.idle { background-color: #eab308; }
     .status-dot.dnd { background-color: #ef4444; }
 
-    /* Minimal Navigation */
+    /* Minimal Navigation (Pure CSS Label Tabs — 100% Reliable Everywhere) */
     nav {
       display: flex;
       gap: 24px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 14px;
-      margin-bottom: 52px;
+      margin-bottom: 56px;
       position: relative;
-      z-index: 2;
+      z-index: 5;
     }
 
-    nav button {
-      background: none;
-      border: none;
+    nav label {
       color: var(--text-muted);
       font-family: var(--font-sans);
       font-size: 0.85rem;
       cursor: pointer;
       transition: color 0.2s ease;
       padding: 4px 0;
+      user-select: none;
       -webkit-tap-highlight-color: transparent;
     }
 
-    nav button:hover,
-    nav button.active {
+    nav label:hover {
       color: var(--text-primary);
     }
 
-    /* Commonplace Stream with Ambient Blurred Classical / Statue Art Behind Text */
+    /* Active Tab Label Highlighting */
+    #tab-all:checked ~ nav label[for="tab-all"],
+    #tab-prose:checked ~ nav label[for="tab-prose"],
+    #tab-verse:checked ~ nav label[for="tab-verse"],
+    #tab-index:checked ~ nav label[for="tab-index"] {
+      color: var(--text-primary);
+    }
+
+    /* Tab Filtering Logic */
+    #tab-prose:checked ~ #stream-view .passage-wrap[data-category="verse"] {
+      display: none;
+    }
+
+    #tab-verse:checked ~ #stream-view .passage-wrap[data-category="prose"] {
+      display: none;
+    }
+
+    #tab-index:checked ~ #stream-view {
+      display: none;
+    }
+
+    #tab-index:checked ~ #index-view {
+      display: block;
+    }
+
+    /* Commonplace Stream with Recognizable, Slightly Blurred Renaissance & Statue Art */
     .commonplace-stream {
       display: flex;
       flex-direction: column;
-      gap: 96px;
+      gap: 108px;
       position: relative;
     }
 
     .passage-wrap {
       position: relative;
+      min-height: 180px;
     }
 
-    .passage-wrap.hidden {
-      display: none;
-    }
-
-    /* Varied-Size Blurred Background Classical Statue & Art Layers */
-    .ambient-art {
+    /* Varied-Size Classical Renaissance & Statue Image Layers Behind Text */
+    .bg-art {
       position: absolute;
       pointer-events: none;
       z-index: 0;
       user-select: none;
       overflow: hidden;
-      border-radius: 2px;
+      /* Soft vignette mask so edges dissolve cleanly into the dark #09090b canvas */
+      -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 48%, rgba(0,0,0,0) 96%);
+      mask-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 48%, rgba(0,0,0,0) 96%);
     }
 
-    .ambient-art svg {
+    .bg-art img {
       width: 100%;
       height: 100%;
+      object-fit: cover;
       display: block;
+      /* Monochrome silver-sepia tone + subtle blur so artwork stays clear yet atmospheric */
+      filter: grayscale(85%) contrast(1.12) brightness(0.72) blur(1.8px);
     }
 
-    /* Small, crisp-edged soft marble bust tucked right behind upper text */
-    .art-small-right {
-      width: 150px;
-      height: 195px;
-      right: 12px;
-      top: -18px;
-      opacity: 0.28;
-      filter: blur(4px);
+    /* Size Variant 1: Small Marble Bust tucked top-right */
+    .art-sm-right {
+      width: 145px;
+      height: 185px;
+      right: 6px;
+      top: -22px;
+      opacity: 0.46;
     }
 
-    /* Large atmospheric classical arch & draped figure spanning behind long prose */
-    .art-large-center {
-      width: 340px;
-      height: 360px;
-      left: 38%;
-      top: 10px;
-      opacity: 0.22;
-      filter: blur(7px);
+    /* Size Variant 2: Large Renaissance Painting spanning behind long prose */
+    .art-lg-center {
+      width: 360px;
+      height: 310px;
+      right: 0;
+      top: 12px;
+      opacity: 0.36;
     }
 
-    /* Medium classical torso / column fragment on the lower left */
-    .art-medium-left {
-      width: 210px;
-      height: 250px;
-      left: -10px;
-      top: -12px;
-      opacity: 0.25;
-      filter: blur(5px);
+    .art-lg-center img {
+      filter: grayscale(70%) contrast(1.1) brightness(0.68) blur(2.2px);
+    }
+
+    /* Size Variant 3: Medium Vertical Classical Statue on the left */
+    .art-md-left {
+      width: 195px;
+      height: 265px;
+      left: -8px;
+      top: -16px;
+      opacity: 0.44;
+    }
+
+    /* Size Variant 4: Small-Medium Renaissance Detail bottom-right */
+    .art-sm-bottom {
+      width: 175px;
+      height: 165px;
+      right: 18px;
+      bottom: -14px;
+      opacity: 0.45;
+    }
+
+    /* Size Variant 5: Wide Renaissance Fresco Backdrop */
+    .art-xl-wide {
+      width: 420px;
+      height: 280px;
+      left: 16%;
+      top: -10px;
+      opacity: 0.34;
+    }
+
+    .art-xl-wide img {
+      filter: grayscale(75%) contrast(1.1) brightness(0.66) blur(2.4px);
     }
 
     /* Foreground Text Layer */
     .passage {
       position: relative;
       z-index: 1;
-      border-left: 1px solid rgba(236, 236, 239, 0.14);
+      border-left: 1px solid rgba(236, 236, 239, 0.22);
       padding-left: 22px;
       max-width: 60ch;
     }
 
     .passage-text {
       font-family: var(--font-serif);
-      font-size: 1.18rem;
+      font-size: 1.2rem;
       line-height: 1.82;
-      color: #e4e4e9;
+      color: #f1f1f4;
       margin-bottom: 18px;
       white-space: pre-line;
-      text-shadow: 0 2px 18px rgba(9, 9, 11, 0.9);
+      text-shadow:
+        0 1px 4px rgba(9, 9, 11, 0.98),
+        0 4px 22px rgba(9, 9, 11, 0.95);
     }
 
     .passage-text p + p {
@@ -289,7 +339,8 @@
       font-size: 0.74rem;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--text-muted);
+      color: #7c7c87;
+      text-shadow: 0 1px 8px rgba(9, 9, 11, 0.98);
     }
 
     /* Index / Work Rows */
@@ -297,10 +348,6 @@
       display: none;
       position: relative;
       z-index: 2;
-    }
-
-    .index-section.active {
-      display: block;
     }
 
     .work-list {
@@ -346,18 +393,25 @@
 
     @media (max-width: 540px) {
       body { padding: 36px 20px 80px; }
-      .banner-wrap { height: 92px; }
+      .banner-wrap { height: 88px; }
       .work-item { grid-template-columns: 1fr; gap: 4px; }
       .passage { padding-left: 16px; }
-      .art-large-center { left: 18%; width: 270px; height: 290px; }
+      .art-lg-center { width: 280px; height: 250px; }
+      .art-xl-wide { left: 4%; width: 310px; height: 230px; }
     }
   </style>
 </head>
 <body>
 
+  <!-- Pure CSS Radio State Controllers (Works even if JS is blocked) -->
+  <input type="radio" name="site-tab" id="tab-all" class="tab-radio" checked>
+  <input type="radio" name="site-tab" id="tab-prose" class="tab-radio">
+  <input type="radio" name="site-tab" id="tab-verse" class="tab-radio">
+  <input type="radio" name="site-tab" id="tab-index" class="tab-radio">
+
   <header>
     <!-- Minimalist Self-Drawing Astrolabe & 21 Monogram -->
-    <div class="banner-wrap" id="banner-wrap" onclick="replayBanner()" title="Tap to redraw">
+    <div class="banner-wrap" id="banner-wrap">
       <svg class="banner-svg" viewBox="0 0 380 104" xmlns="http://www.w3.org/2000/svg">
         <line class="draw-line" x1="2" y1="54" x2="360" y2="54" />
         <line class="draw-line delay-1" x1="78" y1="38" x2="265" y2="38" />
@@ -374,7 +428,16 @@
         <polyline class="draw-line delay-3" points="235,46 239,46 239,62" />
         <line class="draw-line delay-3" x1="234" y1="62" x2="244" y2="62" />
 
-        <g id="svg-dust"></g>
+        <g id="svg-dust">
+          <circle class="dust-dot" cx="24" cy="52" r="1.2" style="animation-delay:0.1s"/>
+          <circle class="dust-dot" cx="74" cy="49" r="0.9" style="animation-delay:0.25s"/>
+          <circle class="dust-dot" cx="114" cy="68" r="1.1" style="animation-delay:0.4s"/>
+          <circle class="dust-dot" cx="136" cy="22" r="1.2" style="animation-delay:0.55s"/>
+          <circle class="dust-dot" cx="178" cy="84" r="1.0" style="animation-delay:0.7s"/>
+          <circle class="dust-dot" cx="202" cy="66" r="1.2" style="animation-delay:0.85s"/>
+          <circle class="dust-dot" cx="248" cy="52" r="0.9" style="animation-delay:1.0s"/>
+          <circle class="dust-dot" cx="305" cy="53" r="1.1" style="animation-delay:1.15s"/>
+        </g>
       </svg>
     </div>
 
@@ -408,40 +471,24 @@
     </div>
   </header>
 
-  <nav id="filter-nav">
-    <button type="button" class="active" onclick="filterView('all', this)">all</button>
-    <button type="button" onclick="filterView('prose', this)">prose</button>
-    <button type="button" onclick="filterView('verse', this)">verse</button>
-    <button type="button" onclick="filterView('index', this)">index</button>
+  <nav>
+    <label for="tab-all">all</label>
+    <label for="tab-prose">prose</label>
+    <label for="tab-verse">verse</label>
+    <label for="tab-index">index</label>
   </nav>
 
-  <!-- MAIN COMMONPLACE STREAM (With Varied-Size Blurred Classical Statue Art Behind Text) -->
+  <!-- MAIN COMMONPLACE STREAM WITH VARIED-SIZE RENAISSANCE & STATUE ART -->
   <main id="stream-view" class="commonplace-stream">
 
-    <!-- ENTRY 1: Small Blurred Marble Bust Behind Upper-Right -->
+    <!-- ENTRY 1: Small Classical Marble Bust (Bernini / Greco-Roman Bust) -->
     <div class="passage-wrap" data-category="prose">
-      <div class="ambient-art art-small-right" aria-hidden="true">
-        <!-- Chiaroscuro Classical Bust Study -->
-        <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <radialGradient id="marbleLight1" cx="35%" cy="28%" r="70%">
-              <stop offset="0%" stop-color="#f4f4f6" stop-opacity="0.95"/>
-              <stop offset="55%" stop-color="#8e8e98" stop-opacity="0.45"/>
-              <stop offset="100%" stop-color="#18181b" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <!-- Plinth / Pedestal -->
-          <path d="M 55 245 L 145 245 L 132 222 L 68 222 Z" fill="url(#marbleLight1)"/>
-          <!-- Draped Shoulders -->
-          <path d="M 32 222 C 36 178, 65 162, 100 162 C 135 162, 164 178, 168 222 Z" fill="url(#marbleLight1)"/>
-          <!-- Columnar Neck -->
-          <path d="M 82 166 L 85 126 L 115 126 L 118 166 Z" fill="url(#marbleLight1)"/>
-          <!-- Classical Sculpted Head & Curls -->
-          <ellipse cx="100" cy="88" rx="34" ry="44" fill="url(#marbleLight1)"/>
-          <path d="M 66 84 C 62 52, 84 36, 104 38 C 126 40, 138 58, 134 86 C 126 68, 112 62, 96 64 C 82 66, 72 72, 66 84 Z" fill="#ececef" opacity="0.6"/>
-          <!-- Brow & Nose Ridge Highlight -->
-          <path d="M 96 74 L 93 102 L 103 104" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-opacity="0.7"/>
-        </svg>
+      <div class="bg-art art-sm-right" aria-hidden="true">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/480px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg"
+          alt=""
+          loading="lazy"
+        />
       </div>
 
       <article class="passage">
@@ -453,28 +500,14 @@
       </article>
     </div>
 
-    <!-- ENTRY 2: Large Blurred Classical Statue & Colonnade Behind Long Prose -->
+    <!-- ENTRY 2: Large Renaissance Painting (Caspar David Friedrich / Wanderer & Classical Horizon) -->
     <div class="passage-wrap" data-category="prose">
-      <div class="ambient-art art-large-center" aria-hidden="true">
-        <!-- Classical Draped Figure & Temple Arch -->
-        <svg viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="statueDrape" x1="20%" y1="10%" x2="85%" y2="90%">
-              <stop offset="0%" stop-color="#f4f4f6" stop-opacity="0.85"/>
-              <stop offset="48%" stop-color="#71717a" stop-opacity="0.38"/>
-              <stop offset="100%" stop-color="#09090b" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-          <!-- Classical Archway Halo -->
-          <path d="M 70 390 L 70 170 A 130 130 0 0 1 330 170 L 330 390" fill="none" stroke="#e4e4e7" stroke-opacity="0.28" stroke-width="14"/>
-          <!-- Draped Marble Figure Silhouette -->
-          <circle cx="202" cy="96" r="26" fill="url(#statueDrape)"/>
-          <path d="M 154 142 C 172 128, 232 128, 248 146 L 274 385 L 132 385 Z" fill="url(#statueDrape)"/>
-          <!-- Sculpted Toga Folds -->
-          <path d="M 166 150 Q 205 230 158 375" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="5"/>
-          <path d="M 192 145 Q 232 245 196 380" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="4"/>
-          <path d="M 222 152 Q 248 250 236 380" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="3"/>
-        </svg>
+      <div class="bg-art art-lg-center" aria-hidden="true">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg/640px-Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg"
+          alt=""
+          loading="lazy"
+        />
       </div>
 
       <article class="passage">
@@ -486,28 +519,14 @@
       </article>
     </div>
 
-    <!-- ENTRY 3: Medium Blurred Classical Fragment Behind Verse -->
+    <!-- ENTRY 3: Medium Classical Marble Statue (Michelangelo's David Detail) -->
     <div class="passage-wrap" data-category="verse">
-      <div class="ambient-art art-medium-left" aria-hidden="true">
-        <!-- Classical Winged / Torso & Fluted Column Fragment -->
-        <svg viewBox="0 0 240 280" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <radialGradient id="torsoGlow" cx="45%" cy="35%" r="68%">
-              <stop offset="0%" stop-color="#ececef" stop-opacity="0.88"/>
-              <stop offset="60%" stop-color="#71717a" stop-opacity="0.32"/>
-              <stop offset="100%" stop-color="#09090b" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <!-- Fluted Column Segment -->
-          <rect x="34" y="165" width="76" height="105" fill="url(#torsoGlow)"/>
-          <line x1="48" y1="165" x2="48" y2="270" stroke="#09090b" stroke-opacity="0.45" stroke-width="3"/>
-          <line x1="64" y1="165" x2="64" y2="270" stroke="#09090b" stroke-opacity="0.45" stroke-width="3"/>
-          <line x1="80" y1="165" x2="80" y2="270" stroke="#09090b" stroke-opacity="0.45" stroke-width="3"/>
-          <line x1="96" y1="165" x2="96" y2="270" stroke="#09090b" stroke-opacity="0.45" stroke-width="3"/>
-          <!-- Classical Sculpted Torso Fragment -->
-          <path d="M 88 44 C 114 38, 148 44, 166 64 L 154 152 C 136 168, 104 168, 86 150 Z" fill="url(#torsoGlow)"/>
-          <path d="M 122 52 L 118 148" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2.5"/>
-        </svg>
+      <div class="bg-art art-md-left" aria-hidden="true">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Michelangelo%27s_David_-_right_view_2.jpg/480px-Michelangelo%27s_David_-_right_view_2.jpg"
+          alt=""
+          loading="lazy"
+        />
       </div>
 
       <article class="passage">
@@ -521,6 +540,47 @@ grows heavier before the morning bell.
 We build our small geometries to tell
 ourselves the dark has edges we can think.</div>
         <div class="passage-source">21 — Nocturne in Obsidian</div>
+      </article>
+    </div>
+
+    <!-- ENTRY 4: Wide High-Renaissance Fresco (Raphael — The School of Athens) -->
+    <div class="passage-wrap" data-category="prose">
+      <div class="bg-art art-xl-wide" aria-hidden="true">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg/800px-%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg"
+          alt=""
+          loading="lazy"
+        />
+      </div>
+
+      <article class="passage">
+        <div class="passage-text">
+          <p>Every library is a quiet conversation held across centuries between minds that never met in the flesh. When you open an old volume late at night, the distance between Florence, Madrid, and a dimly lit room disappears; only the clarity of thought remains, stripped of the noise of its own century.</p>
+          <p>Keep only the books and works of art that still sound true when the room is completely silent.</p>
+        </div>
+        <div class="passage-source">Commonplace — On Enduring Forms</div>
+      </article>
+    </div>
+
+    <!-- ENTRY 5: Small-Medium Classical Sculpture (Winged Victory / Nike of Samothrace) -->
+    <div class="passage-wrap" data-category="verse">
+      <div class="bg-art art-sm-bottom" aria-hidden="true">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Victoire_de_Samothrace_-_Louvre.jpg/480px-Victoire_de_Samothrace_-_Louvre.jpg"
+          alt=""
+          loading="lazy"
+        />
+      </div>
+
+      <article class="passage">
+        <div class="passage-text">Carved out of salt and marble, headless, winged,
+still leaning forward into unseen gales—
+no chisel ever asked what victory brings
+when stone outlives the harbor and the sails.
+
+What lasts is posture: weight against the wind,
+a stillness cut so deep it looks like flight.</div>
+        <div class="passage-source">21 — Study After Samothrace</div>
       </article>
     </div>
 
@@ -554,39 +614,6 @@ ourselves the dark has edges we can think.</div>
   </section>
 
   <script>
-    /* 1. POPULATE SVG DUST PARTICLES & TAP-TO-REPLAY */
-    (function initBannerDust() {
-      var dustGroup = document.getElementById('svg-dust');
-      if (!dustGroup) return;
-
-      var ns = 'http://www.w3.org/2000/svg';
-      var points = [
-        [24, 52], [48, 56], [74, 49], [96, 40], [114, 68], [122, 34],
-        [136, 22], [148, 86], [168, 20], [178, 84], [190, 42], [202, 66],
-        [218, 44], [230, 64], [248, 52], [272, 55], [305, 53], [342, 54]
-      ];
-
-      for (var i = 0; i < points.length; i++) {
-        var c = document.createElementNS(ns, 'circle');
-        c.setAttribute('cx', points[i][0]);
-        c.setAttribute('cy', points[i][1]);
-        c.setAttribute('r', (i % 3 === 0 ? 1.2 : 0.85));
-        c.setAttribute('class', 'dust-dot');
-        c.style.animationDelay = (i * 0.045) + 's, ' + (i * 0.2) + 's';
-        dustGroup.appendChild(c);
-      }
-    })();
-
-    function replayBanner() {
-      var bannerWrap = document.getElementById('banner-wrap');
-      if (!bannerWrap) return;
-      bannerWrap.classList.add('replay');
-      void bannerWrap.offsetWidth;
-      bannerWrap.classList.remove('replay');
-    }
-
-    /* 2. WORKING NAVIGATION & CATEGORY FILTER */
-    function filterView(category, activeBtn) {
-      var buttons = document.querySelectorAll('#filter-nav button');
-      for (var i = 0; i < buttons.length; i++) {
-     
+    /* LIVE DISCORD ACTIVITY VIA LANYARD API */
+    (function() {
+      var DISCORD
