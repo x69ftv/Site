@@ -38,59 +38,70 @@
     body {
       max-width: 680px;
       margin: 0 auto;
-      padding: 56px 24px 120px;
+      padding: 48px 24px 120px;
     }
 
-    /* Header & Wide Minimalist Particle Art Banner */
+    /* Header & Pure-SVG Minimalist Particle/Wireframe Banner */
     header {
-      margin-bottom: 52px;
+      margin-bottom: 48px;
     }
 
     .banner-wrap {
       width: 100%;
-      height: 108px;
+      max-width: 380px;
+      height: 104px;
       margin-bottom: 24px;
-      cursor: crosshair;
-      position: relative;
-      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    #particle-banner {
-      display: block;
+    .banner-svg {
       width: 100%;
       height: 100%;
+      display: block;
+      overflow: visible;
     }
 
-    /* Cascading Unblur Reveal on Page Load */
-    .reveal-1 {
+    /* Self-drawing hairline geometry (Works even with JS/Canvas blocked) */
+    .draw-line {
+      stroke: #ececef;
+      stroke-opacity: 0.72;
+      stroke-width: 1;
+      fill: none;
+      stroke-dasharray: 500;
+      stroke-dashoffset: 500;
+      animation: drawStroke 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .draw-line.delay-1 { animation-delay: 0.15s; stroke-opacity: 0.45; }
+    .draw-line.delay-2 { animation-delay: 0.3s; stroke-opacity: 0.85; }
+    .draw-line.delay-3 { animation-delay: 0.45s; stroke-opacity: 0.9; }
+
+    @keyframes drawStroke {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Floating dust particles around the astrolabe */
+    .dust-dot {
+      fill: #ececef;
       opacity: 0;
-      filter: blur(6px);
-      animation: unblurIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+      animation: dustFade 1.2s ease forwards, dustFloat 4.5s ease-in-out infinite alternate;
     }
 
-    .reveal-2 {
-      opacity: 0;
-      filter: blur(6px);
-      animation: unblurIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
+    @keyframes dustFade {
+      to { opacity: 0.75; }
     }
 
-    .reveal-3 {
-      opacity: 0;
-      filter: blur(5px);
-      animation: unblurIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.65s forwards;
+    @keyframes dustFloat {
+      from { transform: translate(0px, 0px); }
+      to { transform: translate(3px, -4px); }
     }
 
-    @keyframes unblurIn {
-      from {
-        opacity: 0;
-        filter: blur(6px);
-        transform: translateY(4px);
-      }
-      to {
-        opacity: 1;
-        filter: blur(0);
-        transform: translateY(0);
-      }
+    /* Re-trigger animation on tap/click */
+    .banner-wrap.replay .draw-line {
+      animation: none;
+      stroke-dashoffset: 500;
     }
 
     .identity-row {
@@ -167,7 +178,7 @@
       gap: 24px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 14px;
-      margin-bottom: 48px;
+      margin-bottom: 44px;
     }
 
     nav button {
@@ -186,17 +197,17 @@
       color: var(--text-primary);
     }
 
-    /* Sections */
+    /* Sections — Clean, non-conflicting visibility */
     .tab-panel {
       display: none;
-      animation: fadeIn 0.35s ease;
     }
 
     .tab-panel.active {
       display: block;
+      animation: panelFade 0.35s ease forwards;
     }
 
-    @keyframes fadeIn {
+    @keyframes panelFade {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
@@ -243,11 +254,11 @@
       font-weight: 300;
     }
 
-    /* Unframed Art Gallery */
+    /* Unframed Art Gallery (Pure SVG so Brave/Mobile never blocks it) */
     .art-gallery {
       display: flex;
       flex-direction: column;
-      gap: 96px;
+      gap: 88px;
     }
 
     .art-piece {
@@ -265,9 +276,8 @@
       margin-bottom: 14px;
     }
 
-    .art-frame canvas,
-    .art-frame img,
-    .art-frame svg {
+    .art-frame svg,
+    .art-frame img {
       width: 100%;
       height: 100%;
       display: block;
@@ -275,9 +285,8 @@
       transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .art-piece:hover .art-frame canvas,
-    .art-piece:hover .art-frame img,
-    .art-piece:hover .art-frame svg {
+    .art-piece:hover .art-frame svg,
+    .art-piece:hover .art-frame img {
       transform: scale(1.015);
     }
 
@@ -292,12 +301,12 @@
     .commonplace-stream {
       display: flex;
       flex-direction: column;
-      gap: 72px;
+      gap: 68px;
     }
 
     .passage {
       border-left: 1px solid var(--border);
-      padding-left: 24px;
+      padding-left: 22px;
       max-width: 60ch;
     }
 
@@ -330,7 +339,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 40px;
+      padding: 28px;
       z-index: 100;
       cursor: zoom-out;
     }
@@ -345,8 +354,9 @@
       text-align: center;
     }
 
+    .lightbox-content svg,
     .lightbox-content img {
-      max-width: 100%;
+      width: 100%;
       max-height: 75vh;
       object-fit: contain;
     }
@@ -358,8 +368,8 @@
     }
 
     @media (max-width: 540px) {
-      body { padding: 40px 20px 80px; }
-      .banner-wrap { height: 88px; }
+      body { padding: 36px 20px 80px; }
+      .banner-wrap { height: 92px; }
       .work-item { grid-template-columns: 1fr; gap: 4px; }
       .passage { padding-left: 16px; }
     }
@@ -368,11 +378,34 @@
 <body>
 
   <header>
-    <div class="banner-wrap" title="Move cursor across to disturb particles">
-      <canvas id="particle-banner"></canvas>
+    <!-- Pure SVG Kinetic Astrolabe & 21 Monogram (Immune to Brave Canvas Blocking) -->
+    <div class="banner-wrap" id="banner-wrap" title="Tap to redraw">
+      <svg class="banner-svg" viewBox="0 0 380 104" xmlns="http://www.w3.org/2000/svg">
+        <!-- Meridian & Sightlines -->
+        <line class="draw-line" x1="2" y1="54" x2="360" y2="54" />
+        <line class="draw-line delay-1" x1="78" y1="38" x2="265" y2="38" />
+        <line class="draw-line delay-1" x1="98" y1="70" x2="245" y2="70" />
+
+        <!-- Concentric Astrolabe Rings -->
+        <circle class="draw-line delay-1" cx="156" cy="54" r="36" />
+        <path class="draw-line delay-2" d="M 135 39 A 22 22 0 1 1 135 69" />
+        <path class="draw-line delay-2" d="M 192 26 A 32 32 0 0 0 192 82" />
+
+        <!-- Tilted Windmill / Compass Axis -->
+        <line class="draw-line delay-2" x1="112" y1="71" x2="200" y2="37" />
+        <line class="draw-line delay-2" x1="141" y1="16" x2="171" y2="92" />
+
+        <!-- Etched "21" Monogram -->
+        <polyline class="draw-line delay-3" points="214,46 227,46 227,54 214,54 214,62 227,62" />
+        <polyline class="draw-line delay-3" points="235,46 239,46 239,62" />
+        <line class="draw-line delay-3" x1="234" y1="62" x2="244" y2="62" />
+
+        <!-- Drifting Star/Sand Particles -->
+        <g id="svg-dust"></g>
+      </svg>
     </div>
 
-    <div class="identity-row reveal-1">
+    <div class="identity-row">
       <h1>21</h1>
       <div class="socials" aria-label="Social links">
         <!-- Instagram -->
@@ -392,24 +425,24 @@
       </div>
     </div>
 
-    <p class="bio reveal-2">
+    <p class="bio">
       Building quiet software, collecting visual studies, and keeping a commonplace book of long passages worth reading slowly.
     </p>
 
-    <div class="discord-status reveal-2" id="discord-status">
+    <div class="discord-status" id="discord-status">
       <span class="status-dot" id="discord-dot"></span>
-      <span id="discord-text">discord — syncing</span>
+      <span id="discord-text">discord — idle</span>
     </div>
   </header>
 
-  <nav class="reveal-3">
+  <nav>
     <button class="active" data-tab="commonplace">commonplace</button>
     <button data-tab="art">art</button>
     <button data-tab="index">index</button>
   </nav>
 
   <!-- TAB 1: COMMONPLACE (Long-form Classics & Poems) -->
-  <section id="commonplace" class="tab-panel active reveal-3">
+  <section id="commonplace" class="tab-panel active">
     <div class="commonplace-stream">
 
       <article class="passage">
@@ -445,13 +478,59 @@ ourselves the dark has edges we can think.</div>
     </div>
   </section>
 
-  <!-- TAB 2: ART (Generative Fine-Art Studies) -->
+  <!-- TAB 2: ART (High-Detail Vector Engravings — Works Everywhere) -->
   <section id="art" class="tab-panel">
     <div class="art-gallery">
 
-      <figure class="art-piece" data-caption="Plate I — La Mancha Nocturne (Generatively etched silver-point dunes & celestial arcs)">
+      <!-- PLATE I: La Mancha Nocturne -->
+      <figure class="art-piece" data-caption="Plate I — La Mancha Nocturne (Etched ridges, lunar astrolabe & windmill silhouette)">
         <div class="art-frame">
-          <canvas id="art-canvas-1" width="1200" height="900"></canvas>
+          <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="moonGlow" cx="72%" cy="28%" r="55%">
+                <stop offset="0%" stop-color="#1e1e26"/>
+                <stop offset="50%" stop-color="#0f0f13"/>
+                <stop offset="100%" stop-color="#08080a"/>
+              </radialGradient>
+            </defs>
+            <rect width="800" height="600" fill="url(#moonGlow)"/>
+
+            <!-- Stars -->
+            <g fill="#ececef" opacity="0.55">
+              <circle cx="110" cy="85" r="1"/><circle cx="195" cy="140" r="1.3"/><circle cx="280" cy="65" r="0.9"/>
+              <circle cx="360" cy="120" r="1.1"/><circle cx="445" cy="75" r="1.4"/><circle cx="670" cy="95" r="1"/>
+              <circle cx="720" cy="240" r="1.2"/><circle cx="145" cy="230" r="0.8"/><circle cx="490" cy="210" r="1.1"/>
+              <circle cx="620" cy="290" r="0.9"/><circle cx="85" cy="175" r="1.2"/><circle cx="310" cy="195" r="0.8"/>
+            </g>
+
+            <!-- Moon & Orbital Rings -->
+            <circle cx="576" cy="168" r="18" fill="#e4e4e7"/>
+            <circle cx="576" cy="168" r="42" fill="none" stroke="#e4e4e7" stroke-opacity="0.22" stroke-width="0.9"/>
+            <circle cx="576" cy="168" r="84" fill="none" stroke="#e4e4e7" stroke-opacity="0.16" stroke-width="0.8" stroke-dasharray="3 6"/>
+            <circle cx="576" cy="168" r="145" fill="none" stroke="#e4e4e7" stroke-opacity="0.1" stroke-width="0.8"/>
+
+            <!-- Back Mountain Ridges -->
+            <path d="M 0 330 Q 160 285 320 325 T 640 310 T 800 335 L 800 600 L 0 600 Z" fill="#111115" stroke="#d4d4d8" stroke-opacity="0.28" stroke-width="1"/>
+            <path d="M 0 375 Q 210 340 410 380 T 800 360 L 800 600 L 0 600 Z" fill="#0d0d11" stroke="#d4d4d8" stroke-opacity="0.22" stroke-width="1"/>
+
+            <!-- Windmill Silhouette on the Ridge -->
+            <g transform="translate(230, 312)">
+              <polygon points="-10,30 -6,-18 6,-18 10,30" fill="#09090b" stroke="#ececef" stroke-width="1.1"/>
+              <polygon points="-8,-18 0,-29 8,-18" fill="#09090b" stroke="#ececef" stroke-width="1.1"/>
+              <g transform="translate(0, -15) rotate(24)" stroke="#ececef" stroke-width="1.1">
+                <line x1="-48" y1="0" x2="48" y2="0"/>
+                <line x1="0" y1="-48" x2="0" y2="48"/>
+                <rect x="12" y="0" width="34" height="7" fill="none" stroke-opacity="0.55" stroke-width="0.7"/>
+                <rect x="-46" y="-7" width="34" height="7" fill="none" stroke-opacity="0.55" stroke-width="0.7"/>
+                <rect x="0" y="12" width="7" height="34" fill="none" stroke-opacity="0.55" stroke-width="0.7"/>
+                <rect x="-7" y="-46" width="7" height="34" fill="none" stroke-opacity="0.55" stroke-width="0.7"/>
+              </g>
+            </g>
+
+            <!-- Foreground Dunes -->
+            <path d="M 0 425 Q 260 390 520 435 T 800 415 L 800 600 L 0 600 Z" fill="#0b0b0e" stroke="#d4d4d8" stroke-opacity="0.18" stroke-width="1"/>
+            <path d="M 0 485 Q 190 465 440 495 T 800 475 L 800 600 L 0 600 Z" fill="#09090b" stroke="#d4d4d8" stroke-opacity="0.12" stroke-width="1"/>
+          </svg>
         </div>
         <figcaption class="art-meta">
           <span>Plate I — La Mancha Nocturne</span>
@@ -459,186 +538,37 @@ ourselves the dark has edges we can think.</div>
         </figcaption>
       </figure>
 
-      <figure class="art-piece" data-caption="Plate II — The Astrolabe of Rocinante (Orbital interference & stippled chiaroscuro)">
+      <!-- PLATE II: The Astrolabe of Rocinante -->
+      <figure class="art-piece" data-caption="Plate II — The Astrolabe of Rocinante (Orbital interference & sacred geometry)">
         <div class="art-frame">
-          <canvas id="art-canvas-2" width="1200" height="900"></canvas>
+          <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+            <rect width="800" height="600" fill="#0a0a0d"/>
+            <g transform="translate(400, 300)" fill="none" stroke="#ececef">
+              <circle r="210" stroke-opacity="0.18" stroke-width="1"/>
+              <circle r="196" stroke-opacity="0.28" stroke-width="0.8" stroke-dasharray="2 8"/>
+              <circle r="115" stroke-opacity="0.45" stroke-width="1.1"/>
+              <circle r="54" stroke-opacity="0.25" stroke-width="0.8"/>
+
+              <ellipse rx="230" ry="68" transform="rotate(0)" stroke-opacity="0.26" stroke-width="0.9"/>
+              <ellipse rx="230" ry="68" transform="rotate(30)" stroke-opacity="0.22" stroke-width="0.9"/>
+              <ellipse rx="230" ry="68" transform="rotate(60)" stroke-opacity="0.26" stroke-width="0.9"/>
+              <ellipse rx="230" ry="68" transform="rotate(90)" stroke-opacity="0.22" stroke-width="0.9"/>
+              <ellipse rx="230" ry="68" transform="rotate(120)" stroke-opacity="0.26" stroke-width="0.9"/>
+              <ellipse rx="230" ry="68" transform="rotate(150)" stroke-opacity="0.22" stroke-width="0.9"/>
+
+              <line x1="-260" y1="0" x2="260" y2="0" stroke-opacity="0.3" stroke-width="0.8"/>
+              <line x1="0" y1="-240" x2="0" y2="240" stroke-opacity="0.3" stroke-width="0.8"/>
+              <circle cx="81" cy="-81" r="4.5" fill="#ececef"/>
+            </g>
+          </svg>
         </div>
         <figcaption class="art-meta">
           <span>Plate II — The Astrolabe of Rocinante</span>
-          <span>Algorithmic Engraving</span>
+          <span>Geometric Engraving</span>
         </figcaption>
       </figure>
 
-      <figure class="art-piece" data-caption="Plate III — Monolith & Wind (840 harmonic flow lines suspended in void)">
+      <!-- PLATE III: Monolith & Wind -->
+      <figure class="art-piece" data-caption="Plate III — Monolith & Wind (Harmonic waveforms suspended in obsidian)">
         <div class="art-frame">
-          <canvas id="art-canvas-3" width="1200" height="900"></canvas>
-        </div>
-        <figcaption class="art-meta">
-          <span>Plate III — Monolith &amp; Wind</span>
-          <span>Harmonic Study</span>
-        </figcaption>
-      </figure>
-
-      <figure class="art-piece" data-caption="Plate IV — Eclipse over Castile (Fine-grain stipple & architectural monoliths)">
-        <div class="art-frame">
-          <canvas id="art-canvas-4" width="1200" height="900"></canvas>
-        </div>
-        <figcaption class="art-meta">
-          <span>Plate IV — Eclipse over Castile</span>
-          <span>Stipple &amp; Charcoal</span>
-        </figcaption>
-      </figure>
-
-    </div>
-  </section>
-
-  <!-- TAB 3: INDEX / WORK -->
-  <section id="index" class="tab-panel">
-    <div class="work-list">
-      <a href="#" class="work-item">
-        <span class="work-year">2026</span>
-        <div>
-          <div class="work-title">Marginalia</div>
-          <div class="work-desc">A distraction-free plain-text reader for public-domain classics and personal annotations.</div>
-        </div>
-      </a>
-      <a href="#" class="work-item">
-        <span class="work-year">2025</span>
-        <div>
-          <div class="work-title">Monolith Canvas</div>
-          <div class="work-desc">Lightweight WebGL shader experiments exploring particle wireframes and negative space.</div>
-        </div>
-      </a>
-      <a href="#" class="work-item">
-        <span class="work-year">2024</span>
-        <div>
-          <div class="work-title">Quiet Index</div>
-          <div class="work-desc">Minimalist archiving tool for sketches, field notes, and late-night audio logs.</div>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <!-- Lightbox Modal -->
-  <div class="lightbox" id="lightbox">
-    <div class="lightbox-content">
-      <div id="lightbox-stage"></div>
-      <p class="lightbox-caption" id="lightbox-caption"></p>
-    </div>
-  </div>
-
-  <script>
-    /* 1. WIDE CELESTIAL HORIZON & ASTROLABE PARTICLE SCULPTURE */
-    (function initParticleBanner() {
-      const canvas = document.getElementById('particle-banner');
-      const wrap = canvas.parentElement;
-      const ctx = canvas.getContext('2d');
-
-      let dpr = Math.min(window.devicePixelRatio || 1, 2);
-      let W = 0, H = 0;
-      let particles = [];
-      let wireframeSegments = [];
-      let wireframeArcs = [];
-      let startTime = performance.now();
-      const mouse = { x: -9999, y: -9999, active: false };
-
-      function buildGeometry() {
-        const rect = wrap.getBoundingClientRect();
-        W = rect.width;
-        H = rect.height;
-        canvas.width = W * dpr;
-        canvas.height = H * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        particles = [];
-        wireframeSegments = [];
-        wireframeArcs = [];
-
-        const cy = H * 0.54;
-        const leftPad = 6;
-        const rightPad = Math.min(W * 0.56, 360); // Compact left-aligned sculptural span like the reference
-        const cx = leftPad + (rightPad - leftPad) * 0.44;
-        const radius = Math.min(H * 0.36, 36);
-
-        // 1. Long horizontal meridian line & offset sightlines
-        wireframeSegments.push(
-          [[leftPad, cy], [rightPad, cy]],
-          [[cx - radius * 1.85, cy - 14], [cx + radius * 2.35, cy - 14]],
-          [[cx - radius * 1.3, cy + 16], [cx + radius * 1.9, cy + 16]]
-        );
-
-        // 2. Tilted windmill / astrolabe crosshairs through center
-        const tilt = -0.38;
-        const armLen = radius * 1.32;
-        wireframeSegments.push(
-          [
-            [cx - Math.cos(tilt) * armLen, cy - Math.sin(tilt) * armLen],
-            [cx + Math.cos(tilt) * armLen, cy + Math.sin(tilt) * armLen]
-          ],
-          [
-            [cx - Math.cos(tilt + Math.PI / 2) * (armLen * 0.82), cy - Math.sin(tilt + Math.PI / 2) * (armLen * 0.82)],
-            [cx + Math.cos(tilt + Math.PI / 2) * (armLen * 0.82), cy + Math.sin(tilt + Math.PI / 2) * (armLen * 0.82)]
-          ]
-        );
-
-        // 3. Minimalist geometric "21" etched into the right side of the astrolabe
-        const mx = cx + radius * 1.48;
-        const my = cy - 7;
-        wireframeSegments.push(
-          // "2"
-          [[mx, my], [mx + 11, my]],
-          [[mx + 11, my], [mx + 11, my + 7]],
-          [[mx + 11, my + 7], [mx, my + 7]],
-          [[mx, my + 7], [mx, my + 14]],
-          [[mx, my + 14], [mx + 11, my + 14]],
-          // "1"
-          [[mx + 18, my], [mx + 21, my]],
-          [[mx + 21, my], [mx + 21, my + 14]],
-          [[mx + 17, my + 14], [mx + 25, my + 14]]
-        );
-
-        // 4. Concentric astrolabe rings & parabolic horizon arc
-        wireframeArcs.push(
-          { x: cx, y: cy, r: radius, start: 0, end: Math.PI * 2 },
-          { x: cx, y: cy, r: radius * 0.62, start: -0.4, end: Math.PI + 0.4 },
-          { x: cx + radius * 0.95, y: cy, r: radius * 0.78, start: Math.PI * 0.65, end: Math.PI * 1.35 }
-        );
-
-        // Sample dust particles along all segments
-        wireframeSegments.forEach(([p1, p2]) => {
-          const dist = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]);
-          const count = Math.max(6, Math.floor(dist / 2.6));
-          for (let i = 0; i <= count; i++) {
-            const t = i / count;
-            const tx = p1[0] + (p2[0] - p1[0]) * t;
-            const ty = p1[1] + (p2[1] - p1[1]) * t;
-            spawnParticle(tx, ty, rightPad);
-          }
-        });
-
-        // Sample dust particles along all arcs
-        wireframeArcs.forEach(arc => {
-          const arcLen = Math.abs(arc.end - arc.start) * arc.r;
-          const count = Math.max(12, Math.floor(arcLen / 2.8));
-          for (let i = 0; i <= count; i++) {
-            const ang = arc.start + ((arc.end - arc.start) * i) / count;
-            const tx = arc.x + Math.cos(ang) * arc.r;
-            const ty = arc.y + Math.sin(ang) * arc.r;
-            spawnParticle(tx, ty, rightPad);
-          }
-        });
-      }
-
-      function spawnParticle(tx, ty, spanWidth) {
-        // Staggered left-to-right sweep delay like fine sand settling into form
-        const normalizedX = Math.max(0, Math.min(1, tx / spanWidth));
-        particles.push({
-          x: tx - 35 - Math.random() * 65,
-          y: ty + (Math.random() - 0.5) * 44,
-          tx,
-          ty,
-          vx: 0,
-          vy: 0,
-          delay: normalizedX * 520 + Math.random() * 160,
-          size: Math.random() * 1.05 + 0.65,
-          alpha: 0
+          <svg view
