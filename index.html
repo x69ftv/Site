@@ -6,13 +6,18 @@
   <title>x9ftv // Portfolio</title>
   <style>
     :root {
-      --bg: #09090b;
-      --card: rgba(24, 24, 27, 0.75);
+      --bg: #070709;
+      --card: rgba(18, 18, 22, 0.78);
+      --surface: rgba(255, 255, 255, 0.035);
+      --surface-hover: rgba(255, 255, 255, 0.075);
       --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
       --text: #f4f4f5;
       --muted: #a1a1aa;
+      --dim: #71717a;
       --accent: #8b5cf6;
-      --accent-glow: rgba(139, 92, 246, 0.35);
+      --accent-2: #3b82f6;
+      --accent-glow: rgba(139, 92, 246, 0.28);
       --online: #22c55e;
       --idle: #eab308;
       --dnd: #ef4444;
@@ -28,47 +33,131 @@
     body {
       min-height: 100vh;
       background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.18), transparent 40%),
-        radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.15), transparent 40%);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 24px 16px;
+      position: relative;
+      overflow-x: hidden;
     }
 
+    /* Ambient Background Grid & Glows */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
+      -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow-orb {
+      position: fixed;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      filter: blur(95px);
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow-orb.one {
+      top: -80px;
+      left: 10%;
+      background: rgba(139, 92, 246, 0.35);
+    }
+
+    .glow-orb.two {
+      bottom: -80px;
+      right: 10%;
+      background: rgba(59, 130, 246, 0.28);
+    }
+
+    /* Main Card */
     .card {
+      position: relative;
+      z-index: 1;
       width: 100%;
-      max-width: 440px;
+      max-width: 450px;
       background: var(--card);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 28px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
-      animation: fadeUp 0.6s ease-out;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow:
+        0 30px 60px -15px rgba(0, 0, 0, 0.8),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(18px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Top Decorative Banner */
+    .banner {
+      height: 88px;
+      width: 100%;
+      background: linear-gradient(125deg, rgba(139, 92, 246, 0.42), rgba(59, 130, 246, 0.28), rgba(24, 24, 27, 0.9));
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-start;
+      padding: 12px 16px;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #e4e4e7;
+      background: rgba(9, 9, 11, 0.55);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(10px);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .live-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--offline);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card-body {
+      padding: 0 24px 24px;
     }
 
     /* Profile Header */
     .profile-header {
       display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 18px;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-top: -38px;
+      margin-bottom: 14px;
+      gap: 12px;
     }
 
     .avatar-wrap {
       position: relative;
-      width: 76px;
-      height: 76px;
+      width: 82px;
+      height: 82px;
       flex-shrink: 0;
     }
 
@@ -77,46 +166,105 @@
       height: 100%;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid var(--border);
+      border: 4px solid #121216;
       background: #18181b;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
     }
 
     .status-dot {
       position: absolute;
-      bottom: 2px;
-      right: 2px;
+      bottom: 3px;
+      right: 3px;
       width: 18px;
       height: 18px;
       border-radius: 50%;
       background: var(--offline);
-      border: 3px solid #18181b;
+      border: 3px solid #121216;
       transition: background 0.3s ease;
     }
 
-    .user-meta h1 {
-      font-size: 1.45rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+    .copy-tag-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
     }
 
-    .handle {
+    .copy-tag-btn:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .user-meta {
+      margin-bottom: 14px;
+    }
+
+    .name-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .user-meta h1 {
+      font-size: 1.5rem;
+      font-weight: 750;
+      letter-spacing: -0.025em;
+    }
+
+    .handle-badge {
+      font-size: 0.8rem;
       color: var(--muted);
-      font-size: 0.9rem;
-      margin-top: 2px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 9px;
+      border-radius: 999px;
     }
 
     .custom-status {
-      margin-top: 6px;
-      font-size: 0.85rem;
+      margin-top: 7px;
+      font-size: 0.84rem;
       color: #d4d4d8;
       display: none;
     }
 
+    /* Bio */
     .bio {
+      color: #e4e4e7;
+      font-size: 0.96rem;
+      font-weight: 500;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    /* Info / Interest Tags */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 500;
       color: var(--muted);
-      font-size: 0.95rem;
-      line-height: 1.55;
-      margin-bottom: 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
     /* Live Discord Activity Box */
@@ -124,24 +272,30 @@
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 22px;
+      padding: 13px 14px;
+      margin-bottom: 18px;
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 13px;
+      transition: border-color 0.25s ease;
+    }
+
+    .activity-box:hover {
+      border-color: var(--border-strong);
     }
 
     .activity-art {
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       border-radius: 12px;
       object-fit: cover;
-      background: #27272a;
+      background: #1f1f24;
+      border: 1px solid var(--border);
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.4rem;
+      font-size: 1.35rem;
     }
 
     .activity-info {
@@ -149,13 +303,42 @@
       flex: 1;
     }
 
+    .activity-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
     .activity-label {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--accent);
       font-weight: 700;
-      margin-bottom: 3px;
+    }
+
+    .eq-bars {
+      display: none;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+
+    .eq-bars span {
+      width: 2.5px;
+      background: #22c55e;
+      border-radius: 2px;
+      animation: bounce 0.9s infinite ease-in-out;
+    }
+
+    .eq-bars span:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bars span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes bounce {
+      0%, 100% { height: 3px; }
+      50% { height: 11px; }
     }
 
     .activity-title {
@@ -167,7 +350,7 @@
     }
 
     .activity-sub {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
@@ -175,33 +358,43 @@
       margin-top: 2px;
     }
 
+    /* Section Divider */
+    .section-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--dim);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
     /* Social Buttons */
     .links {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .btn {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 18px;
+      padding: 13px 16px;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.04);
+      background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.95rem;
-      transition: all 0.2s ease;
+      font-size: 0.93rem;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .btn:hover {
-      background: rgba(255, 255, 255, 0.09);
+      background: var(--surface-hover);
       border-color: var(--accent);
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px var(--accent-glow);
+      box-shadow: 0 10px 25px -5px var(--accent-glow);
     }
 
     .btn-left {
@@ -210,97 +403,191 @@
       gap: 12px;
     }
 
+    .icon-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
     .btn svg {
-      width: 20px;
-      height: 20px;
+      width: 17px;
+      height: 17px;
       fill: currentColor;
+    }
+
+    .btn-meta {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .btn-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .btn-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: 2px;
     }
 
     .arrow {
       color: var(--muted);
-      font-size: 1.1rem;
-      transition: transform 0.2s ease;
+      font-size: 1.05rem;
+      transition: transform 0.2s ease, color 0.2s ease;
     }
 
     .btn:hover .arrow {
-      transform: translateX(4px);
+      transform: translate(2px, -2px);
       color: var(--text);
     }
 
+    /* Footer */
     .footer {
-      margin-top: 22px;
-      text-align: center;
-      font-size: 0.78rem;
-      color: #52525b;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--dim);
+    }
+
+    .domain-badge {
+      color: var(--muted);
+      font-weight: 500;
     }
   </style>
 </head>
 <body>
 
+  <div class="glow-orb one"></div>
+  <div class="glow-orb two"></div>
+
   <main class="card">
-    <!-- Profile Header -->
-    <div class="profile-header">
-      <div class="avatar-wrap">
-        <img id="discord-avatar" class="avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar" />
-        <span id="status-dot" class="status-dot" title="Offline"></span>
+    <!-- Top Banner -->
+    <div class="banner">
+      <div class="live-pill">
+        <span id="live-pill-dot" class="live-pill-dot"></span>
+        <span id="live-pill-text">Offline</span>
       </div>
+    </div>
+
+    <div class="card-body">
+      <!-- Profile Header -->
+      <div class="profile-header">
+        <div class="avatar-wrap">
+          <img id="discord-avatar" class="avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar" />
+          <span id="status-dot" class="status-dot" title="Offline"></span>
+        </div>
+
+        <button id="copy-btn" class="copy-tag-btn" type="button" title="Copy Discord username">
+          <span>📋</span>
+          <span id="copy-label">Copy Discord</span>
+        </button>
+      </div>
+
       <div class="user-meta">
-        <h1 id="display-name">x9ftv</h1>
-        <div id="discord-tag" class="handle">@x9ftv</div>
+        <div class="name-row">
+          <h1 id="display-name">x9ftv</h1>
+          <span id="discord-tag" class="handle-badge">@x9ftv</span>
+        </div>
         <div id="custom-status" class="custom-status"></div>
       </div>
-    </div>
 
-    <!-- Short Bio (Edit this text whenever you want) -->
-    <p class="bio">
-      Welcome to my space. Links, socials, and live Discord status below.
-    </p>
+      <!-- Bio -->
+      <p class="bio">
+        kudu-kyuyol warrior
+      </p>
 
-    <!-- Live Discord Activity / Spotify Card -->
-    <div class="activity-box">
-      <div id="activity-art-container" class="activity-art">🎧</div>
-      <div class="activity-info">
-        <div id="activity-label" class="activity-label">Discord Activity</div>
-        <div id="activity-title" class="activity-title">Chilling / Offline</div>
-        <div id="activity-sub" class="activity-sub">Nothing playing right now</div>
+      <!-- Info / Interest Chips -->
+      <div class="tags">
+        <span class="tag">⚡ Web &amp; Projects</span>
+        <span class="tag">🎬 Edits &amp; Content</span>
+        <span class="tag">🎮 Gaming</span>
+        <span class="tag">🎵 Music</span>
+      </div>
+
+      <!-- Live Discord Activity / Spotify Card -->
+      <div class="activity-box">
+        <div id="activity-art-container" class="activity-art">🎧</div>
+        <div class="activity-info">
+          <div class="activity-header-row">
+            <div id="activity-label" class="activity-label">Discord Activity</div>
+            <div id="eq-bars" class="eq-bars">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+          <div id="activity-title" class="activity-title">Chilling / Offline</div>
+          <div id="activity-sub" class="activity-sub">Nothing playing right now</div>
+        </div>
+      </div>
+
+      <!-- Social & App Buttons -->
+      <div class="section-title">Socials &amp; Connect</div>
+      <div class="links">
+        <!-- TikTok -->
+        <a class="btn" href="https://www.tiktok.com/@21rarri" target="_blank" rel="noopener noreferrer">
+          <span class="btn-left">
+            <span class="icon-box">
+              <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+            </span>
+            <span class="btn-meta">
+              <span class="btn-title">TikTok</span>
+              <span class="btn-sub">@21rarri</span>
+            </span>
+          </span>
+          <span class="arrow">↗</span>
+        </a>
+
+        <!-- Instagram -->
+        <a class="btn" href="https://www.instagram.com/x9ftv?bqrl=d25mcmRrMWhjemZ0" target="_blank" rel="noopener noreferrer">
+          <span class="btn-left">
+            <span class="icon-box">
+              <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </span>
+            <span class="btn-meta">
+              <span class="btn-title">Instagram</span>
+              <span class="btn-sub">@x9ftv</span>
+            </span>
+          </span>
+          <span class="arrow">↗</span>
+        </a>
+
+        <!-- Discord Profile Link -->
+        <a id="discord-btn" class="btn" href="https://discord.com/users/1536847229153714341" target="_blank" rel="noopener noreferrer">
+          <span class="btn-left">
+            <span class="icon-box">
+              <svg viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+            </span>
+            <span class="btn-meta">
+              <span class="btn-title">Discord Profile</span>
+              <span class="btn-sub">Direct message or add friend</span>
+            </span>
+          </span>
+          <span class="arrow">↗</span>
+        </a>
+      </div>
+
+      <div class="footer">
+        <span class="domain-badge">twentyone.xi.to</span>
+        <span>Live presence via Lanyard</span>
       </div>
     </div>
-
-    <!-- Social & App Buttons -->
-    <div class="links">
-      <!-- TikTok -->
-      <a class="btn" href="https://www.tiktok.com/@21rarri" target="_blank" rel="noopener noreferrer">
-        <span class="btn-left">
-          <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-          TikTok (@21rarri)
-        </span>
-        <span class="arrow">↗</span>
-      </a>
-
-      <!-- Instagram -->
-      <a class="btn" href="https://www.instagram.com/x9ftv?bqrl=d25mcmRrMWhjemZ0" target="_blank" rel="noopener noreferrer">
-        <span class="btn-left">
-          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-          Instagram (@x9ftv)
-        </span>
-        <span class="arrow">↗</span>
-      </a>
-
-      <!-- Discord Profile Link -->
-      <a id="discord-btn" class="btn" href="https://discord.com/users/1536847229153714341" target="_blank" rel="noopener noreferrer">
-        <span class="btn-left">
-          <svg viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
-          Add me on Discord
-        </span>
-        <span class="arrow">↗</span>
-      </a>
-    </div>
-
-    <div class="footer">x9ftv • live status powered by Lanyard</div>
   </main>
 
   <script>
     const DISCORD_ID = "1536847229153714341";
+    let currentUsername = "x9ftv";
 
     const statusColors = {
       online: "#22c55e",
@@ -308,6 +595,27 @@
       dnd: "#ef4444",
       offline: "#71717a"
     };
+
+    const statusLabels = {
+      online: "Online",
+      idle: "Idle",
+      dnd: "Do Not Disturb",
+      offline: "Offline"
+    };
+
+    // Copy Discord username handler
+    document.getElementById("copy-btn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(currentUsername);
+        const label = document.getElementById("copy-label");
+        label.textContent = "Copied!";
+        setTimeout(() => {
+          label.textContent = "Copy Discord";
+        }, 1800);
+      } catch (e) {
+        console.error("Clipboard copy failed", e);
+      }
+    });
 
     async function fetchDiscordStatus() {
       if (!DISCORD_ID) return;
@@ -321,6 +629,7 @@
 
         const data = json.data;
         const user = data.discord_user;
+        currentUsername = user.username || "x9ftv";
 
         // Avatar & Name
         if (user.avatar) {
@@ -331,11 +640,18 @@
         document.getElementById("display-name").textContent = user.global_name || user.username;
         document.getElementById("discord-tag").textContent = `@${user.username}`;
 
-        // Status Dot
+        // Status Dot & Top Live Pill
         const status = data.discord_status || "offline";
+        const color = statusColors[status] || statusColors.offline;
         const dot = document.getElementById("status-dot");
-        dot.style.background = statusColors[status] || statusColors.offline;
+        const pillDot = document.getElementById("live-pill-dot");
+        const pillText = document.getElementById("live-pill-text");
+
+        dot.style.background = color;
         dot.title = status.toUpperCase();
+        pillDot.style.background = color;
+        pillDot.style.boxShadow = status !== "offline" ? `0 0 8px ${color}` : "none";
+        pillText.textContent = statusLabels[status] || "Offline";
 
         // Custom Status Text (Type 4)
         const custom = data.activities.find(a => a.type === 4);
@@ -351,44 +667,4 @@
         const artBox = document.getElementById("activity-art-container");
         const labelEl = document.getElementById("activity-label");
         const titleEl = document.getElementById("activity-title");
-        const subEl = document.getElementById("activity-sub");
-
-        if (data.listening_to_spotify && data.spotify) {
-          labelEl.textContent = "Listening on Spotify";
-          titleEl.textContent = data.spotify.song;
-          subEl.textContent = `by ${data.spotify.artist}`;
-          artBox.innerHTML = `<img src="${data.spotify.album_art_url}" style="width:100%;height:100%;border-radius:12px;object-fit:cover;" alt="Album" />`;
-        } else {
-          const game = data.activities.find(a => a.type === 0);
-          if (game) {
-            labelEl.textContent = "Playing";
-            titleEl.textContent = game.name;
-            subEl.textContent = game.details || game.state || "Active on Discord";
-            if (game.assets && game.assets.large_image) {
-              let imgUrl = game.assets.large_image;
-              if (imgUrl.startsWith("mp:external/")) {
-                imgUrl = "https://media.discordapp.net/" + imgUrl.replace("mp:", "");
-              } else {
-                imgUrl = `https://cdn.discordapp.com/app-assets/${game.application_id}/${imgUrl}.png`;
-              }
-              artBox.innerHTML = `<img src="${imgUrl}" style="width:100%;height:100%;border-radius:12px;object-fit:cover;" alt="Game" />`;
-            } else {
-              artBox.textContent = "🎮";
-            }
-          } else {
-            labelEl.textContent = "Discord Status";
-            titleEl.textContent = status === "offline" ? "Currently Offline" : "Online on Discord";
-            subEl.textContent = "No active game or Spotify session";
-            artBox.textContent = "💤";
-          }
-        }
-      } catch (err) {
-        console.error("Failed to fetch Discord status:", err);
-      }
-    }
-
-    fetchDiscordStatus();
-    setInterval(fetchDiscordStatus, 15000);
-  </script>
-</body>
-</html>
+        co
