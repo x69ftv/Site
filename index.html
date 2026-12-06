@@ -16,7 +16,6 @@
       --muted: #a1a1aa;
       --dim: #71717a;
       --accent: #8b5cf6;
-      --accent-2: #3b82f6;
       --accent-glow: rgba(139, 92, 246, 0.28);
       --online: #22c55e;
       --idle: #eab308;
@@ -120,24 +119,32 @@
     .live-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.72rem;
+      gap: 7px;
+      font-size: 0.74rem;
       font-weight: 600;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       color: #e4e4e7;
-      background: rgba(9, 9, 11, 0.55);
+      background: rgba(9, 9, 11, 0.65);
       border: 1px solid var(--border-strong);
       backdrop-filter: blur(10px);
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
+      max-width: 260px;
     }
 
     .live-pill-dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--offline);
+      flex-shrink: 0;
       transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    #live-pill-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .card-body {
@@ -246,12 +253,12 @@
       margin-bottom: 14px;
     }
 
-    /* Info / Interest Tags */
+    /* Info / Interest Chips */
     .tags {
       display: flex;
       flex-wrap: wrap;
       gap: 7px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .tag {
@@ -265,97 +272,6 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-    }
-
-    /* Live Discord Activity Box */
-    .activity-box {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 13px 14px;
-      margin-bottom: 18px;
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      transition: border-color 0.25s ease;
-    }
-
-    .activity-box:hover {
-      border-color: var(--border-strong);
-    }
-
-    .activity-art {
-      width: 52px;
-      height: 52px;
-      border-radius: 12px;
-      object-fit: cover;
-      background: #1f1f24;
-      border: 1px solid var(--border);
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.35rem;
-    }
-
-    .activity-info {
-      overflow: hidden;
-      flex: 1;
-    }
-
-    .activity-header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 2px;
-    }
-
-    .activity-label {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .eq-bars {
-      display: none;
-      align-items: flex-end;
-      gap: 2px;
-      height: 11px;
-    }
-
-    .eq-bars span {
-      width: 2.5px;
-      background: #22c55e;
-      border-radius: 2px;
-      animation: bounce 0.9s infinite ease-in-out;
-    }
-
-    .eq-bars span:nth-child(2) { animation-delay: 0.2s; }
-    .eq-bars span:nth-child(3) { animation-delay: 0.4s; }
-
-    @keyframes bounce {
-      0%, 100% { height: 3px; }
-      50% { height: 11px; }
-    }
-
-    .activity-title {
-      font-size: 0.92rem;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .activity-sub {
-      font-size: 0.8rem;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-top: 2px;
     }
 
     /* Section Divider */
@@ -517,21 +433,6 @@
         <span class="tag">🎵 Music</span>
       </div>
 
-      <!-- Live Discord Activity / Spotify Card -->
-      <div class="activity-box">
-        <div id="activity-art-container" class="activity-art">🎧</div>
-        <div class="activity-info">
-          <div class="activity-header-row">
-            <div id="activity-label" class="activity-label">Discord Activity</div>
-            <div id="eq-bars" class="eq-bars">
-              <span></span><span></span><span></span>
-            </div>
-          </div>
-          <div id="activity-title" class="activity-title">Chilling / Offline</div>
-          <div id="activity-sub" class="activity-sub">Nothing playing right now</div>
-        </div>
-      </div>
-
       <!-- Social & App Buttons -->
       <div class="section-title">Socials &amp; Connect</div>
       <div class="links">
@@ -623,9 +524,9 @@
       document.getElementById("discord-btn").href = `https://discord.com/users/${DISCORD_ID}`;
 
       try {
-        const res = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_ID}`);
+        const res = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_ID}`, { cache: "no-store" });
         const json = await res.json();
-        if (!json.success) return;
+        if (!json.success || !json.data) return;
 
         const data = json.data;
         const user = data.discord_user;
@@ -640,7 +541,7 @@
         document.getElementById("display-name").textContent = user.global_name || user.username;
         document.getElementById("discord-tag").textContent = `@${user.username}`;
 
-        // Status Dot & Top Live Pill
+        // Status Dot & Top Pill (Online / Idle / DND / Offline / Activity)
         const status = data.discord_status || "offline";
         const color = statusColors[status] || statusColors.offline;
         const dot = document.getElementById("status-dot");
@@ -648,10 +549,18 @@
         const pillText = document.getElementById("live-pill-text");
 
         dot.style.background = color;
-        dot.title = status.toUpperCase();
+        dot.title = statusLabels[status] || "Offline";
         pillDot.style.background = color;
         pillDot.style.boxShadow = status !== "offline" ? `0 0 8px ${color}` : "none";
-        pillText.textContent = statusLabels[status] || "Offline";
+
+        const game = data.activities.find(a => a.type === 0);
+        if (data.listening_to_spotify && data.spotify) {
+          pillText.textContent = `Listening to ${data.spotify.song}`;
+        } else if (game) {
+          pillText.textContent = `Playing ${game.name}`;
+        } else {
+          pillText.textContent = statusLabels[status] || "Offline";
+        }
 
         // Custom Status Text (Type 4)
         const custom = data.activities.find(a => a.type === 4);
@@ -662,9 +571,13 @@
         } else {
           customEl.style.display = "none";
         }
+      } catch (err) {
+        console.error("Failed to fetch Discord status:", err);
+      }
+    }
 
-        // Spotify or Game Activity
-        const artBox = document.getElementById("activity-art-container");
-        const labelEl = document.getElementById("activity-label");
-        const titleEl = document.getElementById("activity-title");
-        co
+    fetchDiscordStatus();
+    setInterval(fetchDiscordStatus, 10000);
+  </script>
+</body>
+</html>
