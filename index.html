@@ -10,7 +10,6 @@
   <style>
     :root {
       --bg: #09090b;
-      --surface: #121215;
       --border: #222226;
       --text-primary: #ececef;
       --text-secondary: #8e8e98;
@@ -32,18 +31,21 @@
       font-size: 15px;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
-      scroll-behavior: smooth;
     }
 
     body {
       max-width: 680px;
       margin: 0 auto;
       padding: 48px 24px 120px;
+      position: relative;
+      overflow-x: hidden;
     }
 
-    /* Header & Pure-SVG Minimalist Particle/Wireframe Banner */
+    /* Header & Kinetic Astrolabe Banner */
     header {
       margin-bottom: 48px;
+      position: relative;
+      z-index: 2;
     }
 
     .banner-wrap {
@@ -63,7 +65,6 @@
       overflow: visible;
     }
 
-    /* Self-drawing hairline geometry (Works even with JS/Canvas blocked) */
     .draw-line {
       stroke: #ececef;
       stroke-opacity: 0.72;
@@ -82,7 +83,6 @@
       to { stroke-dashoffset: 0; }
     }
 
-    /* Floating dust particles around the astrolabe */
     .dust-dot {
       fill: #ececef;
       opacity: 0;
@@ -98,7 +98,6 @@
       to { transform: translate(3px, -4px); }
     }
 
-    /* Re-trigger animation on tap/click */
     .banner-wrap.replay .draw-line {
       animation: none;
       stroke-dashoffset: 500;
@@ -178,7 +177,9 @@
       gap: 24px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 14px;
-      margin-bottom: 44px;
+      margin-bottom: 52px;
+      position: relative;
+      z-index: 2;
     }
 
     nav button {
@@ -189,7 +190,8 @@
       font-size: 0.85rem;
       cursor: pointer;
       transition: color 0.2s ease;
-      padding: 0;
+      padding: 4px 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     nav button:hover,
@@ -197,22 +199,110 @@
       color: var(--text-primary);
     }
 
-    /* Sections — Clean, non-conflicting visibility */
-    .tab-panel {
+    /* Commonplace Stream with Ambient Blurred Classical / Statue Art Behind Text */
+    .commonplace-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 96px;
+      position: relative;
+    }
+
+    .passage-wrap {
+      position: relative;
+    }
+
+    .passage-wrap.hidden {
       display: none;
     }
 
-    .tab-panel.active {
-      display: block;
-      animation: panelFade 0.35s ease forwards;
+    /* Varied-Size Blurred Background Classical Statue & Art Layers */
+    .ambient-art {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+      user-select: none;
+      overflow: hidden;
+      border-radius: 2px;
     }
 
-    @keyframes panelFade {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+    .ambient-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Small, crisp-edged soft marble bust tucked right behind upper text */
+    .art-small-right {
+      width: 150px;
+      height: 195px;
+      right: 12px;
+      top: -18px;
+      opacity: 0.28;
+      filter: blur(4px);
+    }
+
+    /* Large atmospheric classical arch & draped figure spanning behind long prose */
+    .art-large-center {
+      width: 340px;
+      height: 360px;
+      left: 38%;
+      top: 10px;
+      opacity: 0.22;
+      filter: blur(7px);
+    }
+
+    /* Medium classical torso / column fragment on the lower left */
+    .art-medium-left {
+      width: 210px;
+      height: 250px;
+      left: -10px;
+      top: -12px;
+      opacity: 0.25;
+      filter: blur(5px);
+    }
+
+    /* Foreground Text Layer */
+    .passage {
+      position: relative;
+      z-index: 1;
+      border-left: 1px solid rgba(236, 236, 239, 0.14);
+      padding-left: 22px;
+      max-width: 60ch;
+    }
+
+    .passage-text {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      line-height: 1.82;
+      color: #e4e4e9;
+      margin-bottom: 18px;
+      white-space: pre-line;
+      text-shadow: 0 2px 18px rgba(9, 9, 11, 0.9);
+    }
+
+    .passage-text p + p {
+      margin-top: 1.25em;
+    }
+
+    .passage-source {
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
     }
 
     /* Index / Work Rows */
+    .index-section {
+      display: none;
+      position: relative;
+      z-index: 2;
+    }
+
+    .index-section.active {
+      display: block;
+    }
+
     .work-list {
       display: flex;
       flex-direction: column;
@@ -254,153 +344,36 @@
       font-weight: 300;
     }
 
-    /* Unframed Art Gallery (Pure SVG so Brave/Mobile never blocks it) */
-    .art-gallery {
-      display: flex;
-      flex-direction: column;
-      gap: 88px;
-    }
-
-    .art-piece {
-      cursor: zoom-in;
-    }
-
-    .art-frame {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background: #0c0c0f;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
-
-    .art-frame svg,
-    .art-frame img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .art-piece:hover .art-frame svg,
-    .art-piece:hover .art-frame img {
-      transform: scale(1.015);
-    }
-
-    .art-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    /* Commonplace Book (Long-form Poems & Classics) */
-    .commonplace-stream {
-      display: flex;
-      flex-direction: column;
-      gap: 68px;
-    }
-
-    .passage {
-      border-left: 1px solid var(--border);
-      padding-left: 22px;
-      max-width: 60ch;
-    }
-
-    .passage-text {
-      font-family: var(--font-serif);
-      font-size: 1.18rem;
-      line-height: 1.8;
-      color: #dedee3;
-      margin-bottom: 18px;
-      white-space: pre-line;
-    }
-
-    .passage-text p + p {
-      margin-top: 1.25em;
-    }
-
-    .passage-source {
-      font-family: var(--font-sans);
-      font-size: 0.75rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    /* Lightbox for Art */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(9, 9, 11, 0.96);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 28px;
-      z-index: 100;
-      cursor: zoom-out;
-    }
-
-    .lightbox.open {
-      display: flex;
-    }
-
-    .lightbox-content {
-      max-width: 860px;
-      width: 100%;
-      text-align: center;
-    }
-
-    .lightbox-content svg,
-    .lightbox-content img {
-      width: 100%;
-      max-height: 75vh;
-      object-fit: contain;
-    }
-
-    .lightbox-caption {
-      margin-top: 16px;
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-    }
-
     @media (max-width: 540px) {
       body { padding: 36px 20px 80px; }
       .banner-wrap { height: 92px; }
       .work-item { grid-template-columns: 1fr; gap: 4px; }
       .passage { padding-left: 16px; }
+      .art-large-center { left: 18%; width: 270px; height: 290px; }
     }
   </style>
 </head>
 <body>
 
   <header>
-    <!-- Pure SVG Kinetic Astrolabe & 21 Monogram (Immune to Brave Canvas Blocking) -->
-    <div class="banner-wrap" id="banner-wrap" title="Tap to redraw">
+    <!-- Minimalist Self-Drawing Astrolabe & 21 Monogram -->
+    <div class="banner-wrap" id="banner-wrap" onclick="replayBanner()" title="Tap to redraw">
       <svg class="banner-svg" viewBox="0 0 380 104" xmlns="http://www.w3.org/2000/svg">
-        <!-- Meridian & Sightlines -->
         <line class="draw-line" x1="2" y1="54" x2="360" y2="54" />
         <line class="draw-line delay-1" x1="78" y1="38" x2="265" y2="38" />
         <line class="draw-line delay-1" x1="98" y1="70" x2="245" y2="70" />
 
-        <!-- Concentric Astrolabe Rings -->
         <circle class="draw-line delay-1" cx="156" cy="54" r="36" />
         <path class="draw-line delay-2" d="M 135 39 A 22 22 0 1 1 135 69" />
         <path class="draw-line delay-2" d="M 192 26 A 32 32 0 0 0 192 82" />
 
-        <!-- Tilted Windmill / Compass Axis -->
         <line class="draw-line delay-2" x1="112" y1="71" x2="200" y2="37" />
         <line class="draw-line delay-2" x1="141" y1="16" x2="171" y2="92" />
 
-        <!-- Etched "21" Monogram -->
         <polyline class="draw-line delay-3" points="214,46 227,46 227,54 214,54 214,62 227,62" />
         <polyline class="draw-line delay-3" points="235,46 239,46 239,62" />
         <line class="draw-line delay-3" x1="234" y1="62" x2="244" y2="62" />
 
-        <!-- Drifting Star/Sand Particles -->
         <g id="svg-dust"></g>
       </svg>
     </div>
@@ -426,7 +399,7 @@
     </div>
 
     <p class="bio">
-      Building quiet software, collecting visual studies, and keeping a commonplace book of long passages worth reading slowly.
+      Building quiet software, collecting classical fragments, and keeping a commonplace book of long passages worth reading slowly.
     </p>
 
     <div class="discord-status" id="discord-status">
@@ -435,23 +408,107 @@
     </div>
   </header>
 
-  <nav>
-    <button class="active" data-tab="commonplace">commonplace</button>
-    <button data-tab="art">art</button>
-    <button data-tab="index">index</button>
+  <nav id="filter-nav">
+    <button type="button" class="active" onclick="filterView('all', this)">all</button>
+    <button type="button" onclick="filterView('prose', this)">prose</button>
+    <button type="button" onclick="filterView('verse', this)">verse</button>
+    <button type="button" onclick="filterView('index', this)">index</button>
   </nav>
 
-  <!-- TAB 1: COMMONPLACE (Long-form Classics & Poems) -->
-  <section id="commonplace" class="tab-panel active">
-    <div class="commonplace-stream">
+  <!-- MAIN COMMONPLACE STREAM (With Varied-Size Blurred Classical Statue Art Behind Text) -->
+  <main id="stream-view" class="commonplace-stream">
+
+    <!-- ENTRY 1: Small Blurred Marble Bust Behind Upper-Right -->
+    <div class="passage-wrap" data-category="prose">
+      <div class="ambient-art art-small-right" aria-hidden="true">
+        <!-- Chiaroscuro Classical Bust Study -->
+        <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="marbleLight1" cx="35%" cy="28%" r="70%">
+              <stop offset="0%" stop-color="#f4f4f6" stop-opacity="0.95"/>
+              <stop offset="55%" stop-color="#8e8e98" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#18181b" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <!-- Plinth / Pedestal -->
+          <path d="M 55 245 L 145 245 L 132 222 L 68 222 Z" fill="url(#marbleLight1)"/>
+          <!-- Draped Shoulders -->
+          <path d="M 32 222 C 36 178, 65 162, 100 162 C 135 162, 164 178, 168 222 Z" fill="url(#marbleLight1)"/>
+          <!-- Columnar Neck -->
+          <path d="M 82 166 L 85 126 L 115 126 L 118 166 Z" fill="url(#marbleLight1)"/>
+          <!-- Classical Sculpted Head & Curls -->
+          <ellipse cx="100" cy="88" rx="34" ry="44" fill="url(#marbleLight1)"/>
+          <path d="M 66 84 C 62 52, 84 36, 104 38 C 126 40, 138 58, 134 86 C 126 68, 112 62, 96 64 C 82 66, 72 72, 66 84 Z" fill="#ececef" opacity="0.6"/>
+          <!-- Brow & Nose Ridge Highlight -->
+          <path d="M 96 74 L 93 102 L 103 104" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-opacity="0.7"/>
+        </svg>
+      </div>
 
       <article class="passage">
         <div class="passage-text">
-          <p>“Freedom, Sancho, is one of the most precious gifts that heaven has bestowed upon men; with it no treasures can compare which the earth contains or the sea conceals; for freedom, as for honor, one can and ought to risk one’s life, and on the other hand, captivity is the greatest evil that can befall men. I say this, Sancho, because thou hast seen the abundance and luxury we enjoyed in the castle we have just left; yet in the midst of those seasoned banquets and snow-cooled drinks, it seemed to me that I was suffering the straits of hunger, because I did not enjoy them with the same freedom as if they had been my own.</p>
-          <p>The obligations of returning benefits and favors received are ties that prevent the spirit from going free. Happy is he to whom heaven has given a crust of bread, without the obligation of thanking any other than heaven itself.”</p>
+          <p>Freedom is the quietest inheritance a person can guard. All the gilded halls, banquets, and borrowed comforts of the world weigh heavy the moment they require you to surrender your own name or your own pace. True liberty is never loud; it belongs to the traveler who owns his crust of bread and owes no apology to any court for the road he chooses.</p>
+          <p>To walk unhurried through an impatient age—choosing depth over noise, and conviction over easy applause—is its own kind of chivalry.</p>
         </div>
-        <div class="passage-source">Miguel de Cervantes — Don Quixote, Part II, Chapter LVIII (1615)</div>
+        <div class="passage-source">Notes on Cervantes — Don Quixote, Part II (1615)</div>
       </article>
+    </div>
+
+    <!-- ENTRY 2: Large Blurred Classical Statue & Colonnade Behind Long Prose -->
+    <div class="passage-wrap" data-category="prose">
+      <div class="ambient-art art-large-center" aria-hidden="true">
+        <!-- Classical Draped Figure & Temple Arch -->
+        <svg viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="statueDrape" x1="20%" y1="10%" x2="85%" y2="90%">
+              <stop offset="0%" stop-color="#f4f4f6" stop-opacity="0.85"/>
+              <stop offset="48%" stop-color="#71717a" stop-opacity="0.38"/>
+              <stop offset="100%" stop-color="#09090b" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- Classical Archway Halo -->
+          <path d="M 70 390 L 70 170 A 130 130 0 0 1 330 170 L 330 390" fill="none" stroke="#e4e4e7" stroke-opacity="0.28" stroke-width="14"/>
+          <!-- Draped Marble Figure Silhouette -->
+          <circle cx="202" cy="96" r="26" fill="url(#statueDrape)"/>
+          <path d="M 154 142 C 172 128, 232 128, 248 146 L 274 385 L 132 385 Z" fill="url(#statueDrape)"/>
+          <!-- Sculpted Toga Folds -->
+          <path d="M 166 150 Q 205 230 158 375" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="5"/>
+          <path d="M 192 145 Q 232 245 196 380" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="4"/>
+          <path d="M 222 152 Q 248 250 236 380" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="3"/>
+        </svg>
+      </div>
+
+      <article class="passage">
+        <div class="passage-text">
+          <p>On the plains of La Mancha, where every horizon looks identical until noon burns the mist away, the difference between a windmill and a giant is strictly a matter of how much imagination a man is willing to risk. The prudent observer sees only timber, canvas, and grain; the knight sees an adversary worthy of a lance.</p>
+          <p>Even when the sails throw him into the dust, he rises without bitterness, dusting off his armor as though gravity itself were merely a temporary misunderstanding between earth and spirit.</p>
+        </div>
+        <div class="passage-source">Notes on Cervantes — The Windmills of Castile (1605)</div>
+      </article>
+    </div>
+
+    <!-- ENTRY 3: Medium Blurred Classical Fragment Behind Verse -->
+    <div class="passage-wrap" data-category="verse">
+      <div class="ambient-art art-medium-left" aria-hidden="true">
+        <!-- Classical Winged / Torso & Fluted Column Fragment -->
+        <svg viewBox="0 0 240 280" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="torsoGlow" cx="45%" cy="35%" r="68%">
+              <stop offset="0%" stop-color="#ececef" stop-opacity="0.88"/>
+              <stop offset="60%" stop-color="#71717a" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="#09090b" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <!-- Fluted Column Segment -->
+          <rect x="34" y="165" width="76" height="105" fill="url(#torsoGlow)"/>
+          <line x1="48" y1="165" x2="48" y2="270" stroke="#09090b" stroke-opacity="0.45" stroke-width="3"/>
+          <line x1="64" y1="165" x2="64" y2="270" stroke="#09090b" stroke-opacity="0.45" stroke-width="3"/>
+          <line x1="80" y1="165" x2="80" y2="270" stroke="#09090b" stroke-opacity="0.45" stroke-width="3"/>
+          <line x1="96" y1="165" x2="96" y2="270" stroke="#09090b" stroke-opacity="0.45" stroke-width="3"/>
+          <!-- Classical Sculpted Torso Fragment -->
+          <path d="M 88 44 C 114 38, 148 44, 166 64 L 154 152 C 136 168, 104 168, 86 150 Z" fill="url(#torsoGlow)"/>
+          <path d="M 122 52 L 118 148" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2.5"/>
+        </svg>
+      </div>
 
       <article class="passage">
         <div class="passage-text">All night the rain has argued with the eaves,
@@ -463,112 +520,73 @@ this room untouched by stillness; even ink
 grows heavier before the morning bell.
 We build our small geometries to tell
 ourselves the dark has edges we can think.</div>
-        <div class="passage-source">Original — Nocturne in Obsidian</div>
+        <div class="passage-source">21 — Nocturne in Obsidian</div>
       </article>
+    </div>
 
-      <article class="passage">
-        <div class="passage-text">
-          <p>“Look, your worship,” said Sancho, “those things that appear yonder are not giants, but windmills, and what seem to be their arms are the sails, which, whirled by the wind, make the millstone go.”</p>
-          <p>“It is easy to see,” replied Don Quixote, “that thou art not used to this business of adventures; those are giants; and if thou art afraid, go aside and say thy prayers while I engage them in fierce and unequal combat.”</p>
-          <p>So saying, he gave the spur to his steed Rocinante, heedless of the cries his squire Sancho sent after him, warning him that most certainly they were windmills and not giants he was going to attack. He, however, was so positive they were giants that he neither heard the cries of Sancho, nor perceived, near as he was, what they were, but made at them shouting: “Fly not, cowards and vile beings, for a single knight attacks you.”</p>
+  </main>
+
+  <!-- INDEX / WORK VIEW -->
+  <section id="index-view" class="index-section">
+    <div class="work-list">
+      <a href="#" class="work-item">
+        <span class="work-year">2026</span>
+        <div>
+          <div class="work-title">Marginalia</div>
+          <div class="work-desc">A distraction-free plain-text reader for classic literature and personal annotations.</div>
         </div>
-        <div class="passage-source">Miguel de Cervantes — Don Quixote, Part I, Chapter VIII (1605)</div>
-      </article>
-
+      </a>
+      <a href="#" class="work-item">
+        <span class="work-year">2025</span>
+        <div>
+          <div class="work-title">Monolith Canvas</div>
+          <div class="work-desc">Lightweight vector and chiaroscuro studies exploring wireframes and negative space.</div>
+        </div>
+      </a>
+      <a href="#" class="work-item">
+        <span class="work-year">2024</span>
+        <div>
+          <div class="work-title">Quiet Index</div>
+          <div class="work-desc">Minimalist archiving tool for sketches, field notes, and late-night audio logs.</div>
+        </div>
+      </a>
     </div>
   </section>
 
-  <!-- TAB 2: ART (High-Detail Vector Engravings — Works Everywhere) -->
-  <section id="art" class="tab-panel">
-    <div class="art-gallery">
+  <script>
+    /* 1. POPULATE SVG DUST PARTICLES & TAP-TO-REPLAY */
+    (function initBannerDust() {
+      var dustGroup = document.getElementById('svg-dust');
+      if (!dustGroup) return;
 
-      <!-- PLATE I: La Mancha Nocturne -->
-      <figure class="art-piece" data-caption="Plate I — La Mancha Nocturne (Etched ridges, lunar astrolabe & windmill silhouette)">
-        <div class="art-frame">
-          <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <radialGradient id="moonGlow" cx="72%" cy="28%" r="55%">
-                <stop offset="0%" stop-color="#1e1e26"/>
-                <stop offset="50%" stop-color="#0f0f13"/>
-                <stop offset="100%" stop-color="#08080a"/>
-              </radialGradient>
-            </defs>
-            <rect width="800" height="600" fill="url(#moonGlow)"/>
+      var ns = 'http://www.w3.org/2000/svg';
+      var points = [
+        [24, 52], [48, 56], [74, 49], [96, 40], [114, 68], [122, 34],
+        [136, 22], [148, 86], [168, 20], [178, 84], [190, 42], [202, 66],
+        [218, 44], [230, 64], [248, 52], [272, 55], [305, 53], [342, 54]
+      ];
 
-            <!-- Stars -->
-            <g fill="#ececef" opacity="0.55">
-              <circle cx="110" cy="85" r="1"/><circle cx="195" cy="140" r="1.3"/><circle cx="280" cy="65" r="0.9"/>
-              <circle cx="360" cy="120" r="1.1"/><circle cx="445" cy="75" r="1.4"/><circle cx="670" cy="95" r="1"/>
-              <circle cx="720" cy="240" r="1.2"/><circle cx="145" cy="230" r="0.8"/><circle cx="490" cy="210" r="1.1"/>
-              <circle cx="620" cy="290" r="0.9"/><circle cx="85" cy="175" r="1.2"/><circle cx="310" cy="195" r="0.8"/>
-            </g>
+      for (var i = 0; i < points.length; i++) {
+        var c = document.createElementNS(ns, 'circle');
+        c.setAttribute('cx', points[i][0]);
+        c.setAttribute('cy', points[i][1]);
+        c.setAttribute('r', (i % 3 === 0 ? 1.2 : 0.85));
+        c.setAttribute('class', 'dust-dot');
+        c.style.animationDelay = (i * 0.045) + 's, ' + (i * 0.2) + 's';
+        dustGroup.appendChild(c);
+      }
+    })();
 
-            <!-- Moon & Orbital Rings -->
-            <circle cx="576" cy="168" r="18" fill="#e4e4e7"/>
-            <circle cx="576" cy="168" r="42" fill="none" stroke="#e4e4e7" stroke-opacity="0.22" stroke-width="0.9"/>
-            <circle cx="576" cy="168" r="84" fill="none" stroke="#e4e4e7" stroke-opacity="0.16" stroke-width="0.8" stroke-dasharray="3 6"/>
-            <circle cx="576" cy="168" r="145" fill="none" stroke="#e4e4e7" stroke-opacity="0.1" stroke-width="0.8"/>
+    function replayBanner() {
+      var bannerWrap = document.getElementById('banner-wrap');
+      if (!bannerWrap) return;
+      bannerWrap.classList.add('replay');
+      void bannerWrap.offsetWidth;
+      bannerWrap.classList.remove('replay');
+    }
 
-            <!-- Back Mountain Ridges -->
-            <path d="M 0 330 Q 160 285 320 325 T 640 310 T 800 335 L 800 600 L 0 600 Z" fill="#111115" stroke="#d4d4d8" stroke-opacity="0.28" stroke-width="1"/>
-            <path d="M 0 375 Q 210 340 410 380 T 800 360 L 800 600 L 0 600 Z" fill="#0d0d11" stroke="#d4d4d8" stroke-opacity="0.22" stroke-width="1"/>
-
-            <!-- Windmill Silhouette on the Ridge -->
-            <g transform="translate(230, 312)">
-              <polygon points="-10,30 -6,-18 6,-18 10,30" fill="#09090b" stroke="#ececef" stroke-width="1.1"/>
-              <polygon points="-8,-18 0,-29 8,-18" fill="#09090b" stroke="#ececef" stroke-width="1.1"/>
-              <g transform="translate(0, -15) rotate(24)" stroke="#ececef" stroke-width="1.1">
-                <line x1="-48" y1="0" x2="48" y2="0"/>
-                <line x1="0" y1="-48" x2="0" y2="48"/>
-                <rect x="12" y="0" width="34" height="7" fill="none" stroke-opacity="0.55" stroke-width="0.7"/>
-                <rect x="-46" y="-7" width="34" height="7" fill="none" stroke-opacity="0.55" stroke-width="0.7"/>
-                <rect x="0" y="12" width="7" height="34" fill="none" stroke-opacity="0.55" stroke-width="0.7"/>
-                <rect x="-7" y="-46" width="7" height="34" fill="none" stroke-opacity="0.55" stroke-width="0.7"/>
-              </g>
-            </g>
-
-            <!-- Foreground Dunes -->
-            <path d="M 0 425 Q 260 390 520 435 T 800 415 L 800 600 L 0 600 Z" fill="#0b0b0e" stroke="#d4d4d8" stroke-opacity="0.18" stroke-width="1"/>
-            <path d="M 0 485 Q 190 465 440 495 T 800 475 L 800 600 L 0 600 Z" fill="#09090b" stroke="#d4d4d8" stroke-opacity="0.12" stroke-width="1"/>
-          </svg>
-        </div>
-        <figcaption class="art-meta">
-          <span>Plate I — La Mancha Nocturne</span>
-          <span>Silverpoint &amp; Ink Study</span>
-        </figcaption>
-      </figure>
-
-      <!-- PLATE II: The Astrolabe of Rocinante -->
-      <figure class="art-piece" data-caption="Plate II — The Astrolabe of Rocinante (Orbital interference & sacred geometry)">
-        <div class="art-frame">
-          <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
-            <rect width="800" height="600" fill="#0a0a0d"/>
-            <g transform="translate(400, 300)" fill="none" stroke="#ececef">
-              <circle r="210" stroke-opacity="0.18" stroke-width="1"/>
-              <circle r="196" stroke-opacity="0.28" stroke-width="0.8" stroke-dasharray="2 8"/>
-              <circle r="115" stroke-opacity="0.45" stroke-width="1.1"/>
-              <circle r="54" stroke-opacity="0.25" stroke-width="0.8"/>
-
-              <ellipse rx="230" ry="68" transform="rotate(0)" stroke-opacity="0.26" stroke-width="0.9"/>
-              <ellipse rx="230" ry="68" transform="rotate(30)" stroke-opacity="0.22" stroke-width="0.9"/>
-              <ellipse rx="230" ry="68" transform="rotate(60)" stroke-opacity="0.26" stroke-width="0.9"/>
-              <ellipse rx="230" ry="68" transform="rotate(90)" stroke-opacity="0.22" stroke-width="0.9"/>
-              <ellipse rx="230" ry="68" transform="rotate(120)" stroke-opacity="0.26" stroke-width="0.9"/>
-              <ellipse rx="230" ry="68" transform="rotate(150)" stroke-opacity="0.22" stroke-width="0.9"/>
-
-              <line x1="-260" y1="0" x2="260" y2="0" stroke-opacity="0.3" stroke-width="0.8"/>
-              <line x1="0" y1="-240" x2="0" y2="240" stroke-opacity="0.3" stroke-width="0.8"/>
-              <circle cx="81" cy="-81" r="4.5" fill="#ececef"/>
-            </g>
-          </svg>
-        </div>
-        <figcaption class="art-meta">
-          <span>Plate II — The Astrolabe of Rocinante</span>
-          <span>Geometric Engraving</span>
-        </figcaption>
-      </figure>
-
-      <!-- PLATE III: Monolith & Wind -->
-      <figure class="art-piece" data-caption="Plate III — Monolith & Wind (Harmonic waveforms suspended in obsidian)">
-        <div class="art-frame">
-          <svg view
+    /* 2. WORKING NAVIGATION & CATEGORY FILTER */
+    function filterView(category, activeBtn) {
+      var buttons = document.querySelectorAll('#filter-nav button');
+      for (var i = 0; i < buttons.length; i++) {
+     
