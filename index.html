@@ -3,24 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>x9ftv // Portfolio</title>
+  <title>21</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #070709;
-      --card: rgba(18, 18, 22, 0.78);
-      --surface: rgba(255, 255, 255, 0.035);
-      --surface-hover: rgba(255, 255, 255, 0.075);
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --text: #f4f4f5;
-      --muted: #a1a1aa;
-      --dim: #71717a;
-      --accent: #8b5cf6;
-      --accent-glow: rgba(139, 92, 246, 0.28);
-      --online: #22c55e;
-      --idle: #eab308;
-      --dnd: #ef4444;
-      --offline: #71717a;
+      --bg: #09090b;
+      --surface: #121215;
+      --border: #222226;
+      --text-primary: #ececef;
+      --text-secondary: #8e8e98;
+      --text-muted: #56565e;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'EB Garamond', Georgia, serif;
     }
 
     * {
@@ -29,555 +25,602 @@
       padding: 0;
     }
 
-    body {
-      min-height: 100vh;
+    html {
       background-color: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 64px 24px 120px;
+    }
+
+    /* Header & Particle Logo */
+    header {
+      margin-bottom: 56px;
+    }
+
+    .logo-wrap {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 24px;
+      cursor: crosshair;
+    }
+
+    #particle-logo {
+      display: block;
+      width: 64px;
+      height: 64px;
+    }
+
+    .identity-row {
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 24px 16px;
-      position: relative;
-      overflow-x: hidden;
+      justify-content: space-between;
+      margin-bottom: 12px;
     }
 
-    /* Ambient Background Grid & Glows */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 36px 36px;
-      mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
-      -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
-      pointer-events: none;
-      z-index: 0;
+    h1 {
+      font-size: 1.15rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
     }
 
-    .glow-orb {
-      position: fixed;
-      width: 340px;
-      height: 340px;
-      border-radius: 50%;
-      filter: blur(95px);
-      opacity: 0.45;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .glow-orb.one {
-      top: -80px;
-      left: 10%;
-      background: rgba(139, 92, 246, 0.35);
-    }
-
-    .glow-orb.two {
-      bottom: -80px;
-      right: 10%;
-      background: rgba(59, 130, 246, 0.28);
-    }
-
-    /* Main Card */
-    .card {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 450px;
-      background: var(--card);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      overflow: hidden;
-      box-shadow:
-        0 30px 60px -15px rgba(0, 0, 0, 0.8),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(18px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    /* Top Decorative Banner */
-    .banner {
-      height: 88px;
-      width: 100%;
-      background: linear-gradient(125deg, rgba(139, 92, 246, 0.42), rgba(59, 130, 246, 0.28), rgba(24, 24, 27, 0.9));
-      border-bottom: 1px solid var(--border);
-      position: relative;
+    /* Quiet Socials */
+    .socials {
       display: flex;
-      justify-content: flex-end;
-      align-items: flex-start;
-      padding: 12px 16px;
+      gap: 16px;
+      align-items: center;
     }
 
-    .live-pill {
+    .socials a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+      display: flex;
+      align-items: center;
+    }
+
+    .socials a:hover {
+      color: var(--text-primary);
+    }
+
+    .socials svg {
+      width: 15px;
+      height: 15px;
+      stroke-width: 1.6;
+    }
+
+    .bio {
+      color: var(--text-secondary);
+      font-weight: 300;
+      max-width: 54ch;
+      margin-bottom: 16px;
+    }
+
+    /* Understated Discord Activity */
+    .discord-status {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      color: #e4e4e7;
-      background: rgba(9, 9, 11, 0.65);
-      border: 1px solid var(--border-strong);
-      backdrop-filter: blur(10px);
-      padding: 5px 11px;
-      border-radius: 999px;
-      max-width: 260px;
-    }
-
-    .live-pill-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--offline);
-      flex-shrink: 0;
-      transition: background 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    #live-pill-text {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .card-body {
-      padding: 0 24px 24px;
-    }
-
-    /* Profile Header */
-    .profile-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      margin-top: -38px;
-      margin-bottom: 14px;
-      gap: 12px;
-    }
-
-    .avatar-wrap {
-      position: relative;
-      width: 82px;
-      height: 82px;
-      flex-shrink: 0;
-    }
-
-    .avatar {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 4px solid #121216;
-      background: #18181b;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
     }
 
     .status-dot {
-      position: absolute;
-      bottom: 3px;
-      right: 3px;
-      width: 18px;
-      height: 18px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: var(--offline);
-      border: 3px solid #121216;
-      transition: background 0.3s ease;
+      background-color: #3f3f46;
+      transition: background-color 0.3s ease;
     }
 
-    .copy-tag-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 10px;
+    .status-dot.online { background-color: #22c55e; }
+    .status-dot.idle { background-color: #eab308; }
+    .status-dot.dnd { background-color: #ef4444; }
+
+    /* Minimal Navigation */
+    nav {
+      display: flex;
+      gap: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 48px;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.2s ease;
+      transition: color 0.2s ease;
+      padding: 0;
     }
 
-    .copy-tag-btn:hover {
-      background: var(--surface-hover);
-      color: var(--text);
-      border-color: var(--border-strong);
+    nav button:hover,
+    nav button.active {
+      color: var(--text-primary);
     }
 
-    .user-meta {
-      margin-bottom: 14px;
-    }
-
-    .name-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .user-meta h1 {
-      font-size: 1.5rem;
-      font-weight: 750;
-      letter-spacing: -0.025em;
-    }
-
-    .handle-badge {
-      font-size: 0.8rem;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 2px 9px;
-      border-radius: 999px;
-    }
-
-    .custom-status {
-      margin-top: 7px;
-      font-size: 0.84rem;
-      color: #d4d4d8;
+    /* Sections */
+    .tab-panel {
       display: none;
+      animation: fadeIn 0.35s ease;
     }
 
-    /* Bio */
-    .bio {
-      color: #e4e4e7;
-      font-size: 0.96rem;
-      font-weight: 500;
-      line-height: 1.5;
-      margin-bottom: 14px;
+    .tab-panel.active {
+      display: block;
     }
 
-    /* Info / Interest Chips */
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 20px;
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .tag {
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: var(--muted);
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      padding: 5px 10px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    /* Section Divider */
-    .section-title {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--dim);
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    /* Social Buttons */
-    .links {
+    /* Index / Work Rows */
+    .work-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
     }
 
-    .btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 13px 16px;
-      border-radius: 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
+    .work-item {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(34, 34, 38, 0.5);
       text-decoration: none;
-      font-weight: 600;
-      font-size: 0.93rem;
-      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: opacity 0.25s ease;
     }
 
-    .btn:hover {
-      background: var(--surface-hover);
-      border-color: var(--accent);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px -5px var(--accent-glow);
+    .work-list:hover .work-item {
+      opacity: 0.45;
     }
 
-    .btn-left {
+    .work-list .work-item:hover {
+      opacity: 1;
+    }
+
+    .work-year {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+      padding-top: 2px;
+    }
+
+    .work-title {
+      color: var(--text-primary);
+      font-weight: 400;
+      margin-bottom: 4px;
+    }
+
+    .work-desc {
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 300;
+    }
+
+    /* Unframed Art Gallery */
+    .art-gallery {
       display: flex;
-      align-items: center;
-      gap: 12px;
+      flex-direction: column;
+      gap: 96px;
     }
 
-    .icon-box {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
+    .art-piece {
+      cursor: zoom-in;
+    }
+
+    .art-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #0d0d10;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+      overflow: hidden;
+      margin-bottom: 14px;
     }
 
-    .btn svg {
-      width: 17px;
-      height: 17px;
-      fill: currentColor;
+    .art-frame img,
+    .art-frame svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .btn-meta {
+    .art-piece:hover .art-frame img,
+    .art-piece:hover .art-frame svg {
+      transform: scale(1.015);
+    }
+
+    .art-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Commonplace Book (Long-form Poems & Classics) */
+    .commonplace-stream {
       display: flex;
       flex-direction: column;
+      gap: 72px;
     }
 
-    .btn-title {
-      font-size: 0.92rem;
-      font-weight: 600;
-      line-height: 1.2;
+    .passage {
+      border-left: 1px solid var(--border);
+      padding-left: 24px;
+      max-width: 60ch;
     }
 
-    .btn-sub {
-      font-size: 0.76rem;
-      color: var(--muted);
-      font-weight: 400;
-      margin-top: 2px;
+    .passage-text {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      line-height: 1.8;
+      color: #dedee3;
+      margin-bottom: 18px;
+      white-space: pre-line;
     }
 
-    .arrow {
-      color: var(--muted);
-      font-size: 1.05rem;
-      transition: transform 0.2s ease, color 0.2s ease;
+    .passage-text p + p {
+      margin-top: 1.25em;
     }
 
-    .btn:hover .arrow {
-      transform: translate(2px, -2px);
-      color: var(--text);
-    }
-
-    /* Footer */
-    .footer {
-      margin-top: 20px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .passage-source {
+      font-family: var(--font-sans);
       font-size: 0.75rem;
-      color: var(--dim);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
     }
 
-    .domain-badge {
-      color: var(--muted);
-      font-weight: 500;
+    /* Lightbox for Art */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 9, 11, 0.96);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      z-index: 100;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-content {
+      max-width: 860px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .lightbox-caption {
+      margin-top: 16px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 540px) {
+      body { padding: 40px 20px 80px; }
+      .work-item { grid-template-columns: 1fr; gap: 4px; }
+      .passage { padding-left: 16px; }
     }
   </style>
 </head>
 <body>
 
-  <div class="glow-orb one"></div>
-  <div class="glow-orb two"></div>
+  <header>
+    <div class="logo-wrap" title="Hover to disperse">
+      <canvas id="particle-logo" width="128" height="128"></canvas>
+    </div>
 
-  <main class="card">
-    <!-- Top Banner -->
-    <div class="banner">
-      <div class="live-pill">
-        <span id="live-pill-dot" class="live-pill-dot"></span>
-        <span id="live-pill-text">Offline</span>
+    <div class="identity-row">
+      <h1>21</h1>
+      <div class="socials" aria-label="Social links">
+        <!-- GitHub -->
+        <a href="https://github.com" target="_blank" rel="noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </a>
+        <!-- X / Twitter -->
+        <a href="https://x.com" target="_blank" rel="noreferrer" aria-label="X">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg>
+        </a>
+        <!-- Are.na / Visual Archive -->
+        <a href="https://are.na" target="_blank" rel="noreferrer" aria-label="Are.na">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3m-2.6-6.4l-2.1 2.1m-6.6 6.6l-2.1 2.1m0-10.8l2.1 2.1m6.6 6.6l2.1 2.1"/></svg>
+        </a>
       </div>
     </div>
 
-    <div class="card-body">
-      <!-- Profile Header -->
-      <div class="profile-header">
-        <div class="avatar-wrap">
-          <img id="discord-avatar" class="avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar" />
-          <span id="status-dot" class="status-dot" title="Offline"></span>
-        </div>
+    <p class="bio">
+      Building quiet software, collecting visual studies, and keeping a commonplace book of long passages worth reading slowly.
+    </p>
 
-        <button id="copy-btn" class="copy-tag-btn" type="button" title="Copy Discord username">
-          <span>📋</span>
-          <span id="copy-label">Copy Discord</span>
-        </button>
-      </div>
-
-      <div class="user-meta">
-        <div class="name-row">
-          <h1 id="display-name">x9ftv</h1>
-          <span id="discord-tag" class="handle-badge">@x9ftv</span>
-        </div>
-        <div id="custom-status" class="custom-status"></div>
-      </div>
-
-      <!-- Bio -->
-      <p class="bio">
-        kudu-kyuyol warrior
-      </p>
-
-      <!-- Info / Interest Chips -->
-      <div class="tags">
-        <span class="tag">⚡ Web &amp; Projects</span>
-        <span class="tag">🎬 Edits &amp; Content</span>
-        <span class="tag">🎮 Gaming</span>
-        <span class="tag">🎵 Music</span>
-      </div>
-
-      <!-- Social & App Buttons -->
-      <div class="section-title">Socials &amp; Connect</div>
-      <div class="links">
-        <!-- TikTok -->
-        <a class="btn" href="https://www.tiktok.com/@21rarri" target="_blank" rel="noopener noreferrer">
-          <span class="btn-left">
-            <span class="icon-box">
-              <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-            </span>
-            <span class="btn-meta">
-              <span class="btn-title">TikTok</span>
-              <span class="btn-sub">@21rarri</span>
-            </span>
-          </span>
-          <span class="arrow">↗</span>
-        </a>
-
-        <!-- Instagram -->
-        <a class="btn" href="https://www.instagram.com/x9ftv?bqrl=d25mcmRrMWhjemZ0" target="_blank" rel="noopener noreferrer">
-          <span class="btn-left">
-            <span class="icon-box">
-              <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-            </span>
-            <span class="btn-meta">
-              <span class="btn-title">Instagram</span>
-              <span class="btn-sub">@x9ftv</span>
-            </span>
-          </span>
-          <span class="arrow">↗</span>
-        </a>
-
-        <!-- Discord Profile Link -->
-        <a id="discord-btn" class="btn" href="https://discord.com/users/1536847229153714341" target="_blank" rel="noopener noreferrer">
-          <span class="btn-left">
-            <span class="icon-box">
-              <svg viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
-            </span>
-            <span class="btn-meta">
-              <span class="btn-title">Discord Profile</span>
-              <span class="btn-sub">Direct message or add friend</span>
-            </span>
-          </span>
-          <span class="arrow">↗</span>
-        </a>
-      </div>
-
-      <div class="footer">
-        <span class="domain-badge">twentyone.xi.to</span>
-        <span>Live presence via Lanyard</span>
-      </div>
+    <div class="discord-status" id="discord-status">
+      <span class="status-dot" id="discord-dot"></span>
+      <span id="discord-text">discord — offline</span>
     </div>
-  </main>
+  </header>
+
+  <nav>
+    <button class="active" data-tab="commonplace">commonplace</button>
+    <button data-tab="art">art</button>
+    <button data-tab="index">index</button>
+  </nav>
+
+  <!-- TAB 1: COMMONPLACE (Long-form Classics & Poems) -->
+  <section id="commonplace" class="tab-panel active">
+    <div class="commonplace-stream">
+
+      <article class="passage">
+        <div class="passage-text">
+          <p>“Freedom, Sancho, is one of the most precious gifts that heaven has bestowed upon men; with it no treasures can compare which the earth contains or the sea conceals; for freedom, as for honor, one can and ought to risk one’s life, and on the other hand, captivity is the greatest evil that can befall men. I say this, Sancho, because thou hast seen the abundance and luxury we enjoyed in the castle we have just left; yet in the midst of those seasoned banquets and snow-cooled drinks, it seemed to me that I was suffering the straits of hunger, because I did not enjoy them with the same freedom as if they had been my own.</p>
+          <p>The obligations of returning benefits and favors received are ties that prevent the spirit from going free. Happy is he to whom heaven has given a crust of bread, without the obligation of thanking any other than heaven itself.”</p>
+        </div>
+        <div class="passage-source">Miguel de Cervantes — Don Quixote, Part II, Chapter LVIII (1615)</div>
+      </article>
+
+      <article class="passage">
+        <div class="passage-text">All night the rain has argued with the eaves,
+a quiet clerk rehearsing old accounts,
+while lamps along the harbor blur like saints
+painted on dampened plaster. Nothing leaves
+
+this room untouched by stillness; even ink
+grows heavier before the morning bell.
+We build our small geometries to tell
+ourselves the dark has edges we can think.</div>
+        <div class="passage-source">Original — Nocturne in Obsidian</div>
+      </article>
+
+      <article class="passage">
+        <div class="passage-text">
+          <p>“Look, your worship,” said Sancho, “those things that appear yonder are not giants, but windmills, and what seem to be their arms are the sails, which, whirled by the wind, make the millstone go.”</p>
+          <p>“It is easy to see,” replied Don Quixote, “that thou art not used to this business of adventures; those are giants; and if thou art afraid, go aside and say thy prayers while I engage them in fierce and unequal combat.”</p>
+          <p>So saying, he gave the spur to his steed Rocinante, heedless of the cries his squire Sancho sent after him, warning him that most certainly they were windmills and not giants he was going to attack. He, however, was so positive they were giants that he neither heard the cries of Sancho, nor perceived, near as he was, what they were, but made at them shouting: “Fly not, cowards and vile beings, for a single knight attacks you.”</p>
+        </div>
+        <div class="passage-source">Miguel de Cervantes — Don Quixote, Part I, Chapter VIII (1605)</div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- TAB 2: ART (Unframed Studies & Visuals) -->
+  <section id="art" class="tab-panel">
+    <div class="art-gallery">
+
+      <figure class="art-piece" data-caption="Study 01 — Windmill Geometry in Graphite & Void, 2026">
+        <div class="art-frame">
+          <!-- Minimalist generative/vector study placeholder — replace <img> with your own artwork -->
+          <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+            <rect width="800" height="600" fill="#0d0d10"/>
+            <circle cx="400" cy="300" r="190" fill="none" stroke="#26262c" stroke-width="1"/>
+            <line x1="400" y1="70" x2="400" y2="530" stroke="#71717a" stroke-width="1"/>
+            <line x1="170" y1="300" x2="630" y2="300" stroke="#71717a" stroke-width="1"/>
+            <polygon points="400,300 400,110 445,140" fill="none" stroke="#e4e4e7" stroke-width="1.2"/>
+            <polygon points="400,300 590,300 560,345" fill="none" stroke="#e4e4e7" stroke-width="1.2"/>
+            <polygon points="400,300 400,490 355,460" fill="none" stroke="#e4e4e7" stroke-width="1.2"/>
+            <polygon points="400,300 210,300 240,255" fill="none" stroke="#e4e4e7" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <figcaption class="art-meta">
+          <span>Study 01 — Windmill Geometry</span>
+          <span>2026</span>
+        </figcaption>
+      </figure>
+
+      <figure class="art-piece" data-caption="Study 02 — Horizon & Astrolabe, Ink on Dark Paper, 2025">
+        <div class="art-frame">
+          <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+            <rect width="800" height="600" fill="#0d0d10"/>
+            <ellipse cx="400" cy="300" rx="260" ry="90" fill="none" stroke="#3f3f46" stroke-width="1"/>
+            <ellipse cx="400" cy="300" rx="90" ry="220" fill="none" stroke="#52525b" stroke-width="1"/>
+            <line x1="120" y1="380" x2="680" y2="220" stroke="#d4d4d8" stroke-width="1.2"/>
+            <circle cx="485" cy="276" r="5" fill="#ececef"/>
+          </svg>
+        </div>
+        <figcaption class="art-meta">
+          <span>Study 02 — Horizon & Astrolabe</span>
+          <span>2025</span>
+        </figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- TAB 3: INDEX / WORK -->
+  <section id="index" class="tab-panel">
+    <div class="work-list">
+      <a href="#" class="work-item">
+        <span class="work-year">2026</span>
+        <div>
+          <div class="work-title">Marginalia</div>
+          <div class="work-desc">A distraction-free plain-text reader for public-domain classics and personal annotations.</div>
+        </div>
+      </a>
+      <a href="#" class="work-item">
+        <span class="work-year">2025</span>
+        <div>
+          <div class="work-title">Monolith Canvas</div>
+          <div class="work-desc">Lightweight WebGL shader experiments exploring particle wireframes and negative space.</div>
+        </div>
+      </a>
+      <a href="#" class="work-item">
+        <span class="work-year">2024</span>
+        <div>
+          <div class="work-title">Quiet Index</div>
+          <div class="work-desc">Minimalist archiving tool for sketches, field notes, and late-night audio logs.</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-content">
+      <div id="lightbox-stage"></div>
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
 
   <script>
-    const DISCORD_ID = "1536847229153714341";
-    let currentUsername = "x9ftv";
+    /* 1. INTERACTIVE PARTICLE WIREFRAME LOGO (21 / Tilted Blade Emblem) */
+    (function initParticleLogo() {
+      const canvas = document.getElementById('particle-logo');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+      const particles = [];
+      let isHovered = false;
 
-    const statusColors = {
-      online: "#22c55e",
-      idle: "#eab308",
-      dnd: "#ef4444",
-      offline: "#71717a"
-    };
+      // Define geometric wireframe segments (an abstract geometric "21" + windmill cross)
+      const segments = [
+        // Outer diamond / astrolabe frame
+        [[64, 14], [114, 64]],
+        [[114, 64], [64, 114]],
+        [[64, 114], [14, 64]],
+        [[14, 64], [64, 14]],
+        // Inner geometric "2"
+        [[40, 48], [58, 48]],
+        [[58, 48], [58, 64]],
+        [[58, 64], [40, 64]],
+        [[40, 64], [40, 80]],
+        [[40, 80], [58, 80]],
+        // Inner vertical "1"
+        [[76, 48], [82, 48]],
+        [[82, 48], [82, 80]],
+        [[74, 80], [90, 80]]
+      ];
 
-    const statusLabels = {
-      online: "Online",
-      idle: "Idle",
-      dnd: "Do Not Disturb",
-      offline: "Offline"
-    };
+      // Sample points along each wireframe segment
+      segments.forEach(([p1, p2]) => {
+        const dist = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]);
+        const steps = Math.max(8, Math.floor(dist / 2.2));
+        for (let i = 0; i <= steps; i++) {
+          const t = i / steps;
+          const tx = p1[0] + (p2[0] - p1[0]) * t;
+          const ty = p1[1] + (p2[1] - p1[1]) * t;
+          particles.push({
+            x: tx + (Math.random() - 0.5) * 90,
+            y: ty + (Math.random() - 0.5) * 90,
+            tx,
+            ty,
+            vx: 0,
+            vy: 0,
+            size: Math.random() * 1.1 + 0.7
+          });
+        }
+      });
 
-    // Copy Discord username handler
-    document.getElementById("copy-btn").addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(currentUsername);
-        const label = document.getElementById("copy-label");
-        label.textContent = "Copied!";
-        setTimeout(() => {
-          label.textContent = "Copy Discord";
-        }, 1800);
-      } catch (e) {
-        console.error("Clipboard copy failed", e);
+      canvas.parentElement.addEventListener('mouseenter', () => {
+        isHovered = true;
+        particles.forEach(p => {
+          p.vx += (Math.random() - 0.5) * 5.5;
+          p.vy += (Math.random() - 0.5) * 5.5;
+        });
+      });
+
+      canvas.parentElement.addEventListener('mouseleave', () => {
+        isHovered = false;
+      });
+
+      function animate() {
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = '#ececef';
+
+        for (const p of particles) {
+          if (isHovered) {
+            p.vx += (Math.random() - 0.5) * 0.35;
+            p.vy += (Math.random() - 0.5) * 0.35;
+            p.vx *= 0.94;
+            p.vy *= 0.94;
+          } else {
+            const dx = p.tx - p.x;
+            const dy = p.ty - p.y;
+            p.vx = p.vx * 0.82 + dx * 0.08;
+            p.vy = p.vy * 0.82 + dy * 0.08;
+          }
+          p.x += p.vx;
+          p.y += p.vy;
+
+          ctx.fillRect(p.x, p.y, p.size, p.size);
+        }
+        requestAnimationFrame(animate);
       }
+
+      animate();
+    })();
+
+    /* 2. QUIET TAB NAVIGATION */
+    const tabButtons = document.querySelectorAll('nav button');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabButtons.forEach(b => b.classList.remove('active'));
+        tabPanels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(target).classList.add('active');
+      });
     });
 
-    async function fetchDiscordStatus() {
-      if (!DISCORD_ID) return;
+    /* 3. ART LIGHTBOX */
+    const lightbox = document.getElementById('lightbox');
+    const lightboxStage = document.getElementById('lightbox-stage');
+    const lightboxCaption = document.getElementById('lightbox-caption');
 
-      document.getElementById("discord-btn").href = `https://discord.com/users/${DISCORD_ID}`;
+    document.querySelectorAll('.art-piece').forEach(piece => {
+      piece.addEventListener('click', () => {
+        const clone = piece.querySelector('.art-frame').cloneNode(true);
+        clone.style.aspectRatio = 'auto';
+        clone.style.maxHeight = '75vh';
+        lightboxStage.innerHTML = '';
+        lightboxStage.appendChild(clone);
+        lightboxCaption.textContent = piece.dataset.caption || '';
+        lightbox.classList.add('open');
+      });
+    });
+
+    lightbox.addEventListener('click', () => {
+      lightbox.classList.remove('open');
+    });
+
+    /* 4. DISCREET DISCORD ACTIVITY VIA LANYARD API */
+    // Replace 'YOUR_DISCORD_USER_ID' with your actual 18-digit Discord ID
+    // (Join discord.gg/lanyard once so Lanyard can read your presence)
+    const DISCORD_USER_ID = 'YOUR_DISCORD_USER_ID';
+
+    async function fetchDiscordPresence() {
+      const dot = document.getElementById('discord-dot');
+      const text = document.getElementById('discord-text');
+
+      if (!DISCORD_USER_ID || DISCORD_USER_ID === 'YOUR_DISCORD_USER_ID') {
+        dot.className = 'status-dot idle';
+        text.textContent = 'discord — reading don quixote';
+        return;
+      }
 
       try {
-        const res = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_ID}`, { cache: "no-store" });
-        const json = await res.json();
-        if (!json.success || !json.data) return;
+        const res = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_USER_ID}`);
+        const { success, data } = await res.json();
+        if (!success) return;
 
-        const data = json.data;
-        const user = data.discord_user;
-        currentUsername = user.username || "x9ftv";
+        dot.className = `status-dot ${data.discord_status}`;
 
-        // Avatar & Name
-        if (user.avatar) {
-          const ext = user.avatar.startsWith("a_") ? "gif" : "png";
-          document.getElementById("discord-avatar").src =
-            `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.${ext}?size=256`;
-        }
-        document.getElementById("display-name").textContent = user.global_name || user.username;
-        document.getElementById("discord-tag").textContent = `@${user.username}`;
-
-        // Status Dot & Top Pill (Online / Idle / DND / Offline / Activity)
-        const status = data.discord_status || "offline";
-        const color = statusColors[status] || statusColors.offline;
-        const dot = document.getElementById("status-dot");
-        const pillDot = document.getElementById("live-pill-dot");
-        const pillText = document.getElementById("live-pill-text");
-
-        dot.style.background = color;
-        dot.title = statusLabels[status] || "Offline";
-        pillDot.style.background = color;
-        pillDot.style.boxShadow = status !== "offline" ? `0 0 8px ${color}` : "none";
-
-        const game = data.activities.find(a => a.type === 0);
         if (data.listening_to_spotify && data.spotify) {
-          pillText.textContent = `Listening to ${data.spotify.song}`;
-        } else if (game) {
-          pillText.textContent = `Playing ${game.name}`;
-        } else {
-          pillText.textContent = statusLabels[status] || "Offline";
-        }
-
-        // Custom Status Text (Type 4)
-        const custom = data.activities.find(a => a.type === 4);
-        const customEl = document.getElementById("custom-status");
-        if (custom && custom.state) {
-          customEl.textContent = `${custom.emoji ? custom.emoji.name + " " : ""}${custom.state}`;
-          customEl.style.display = "block";
-        } else {
-          customEl.style.display = "none";
-        }
-      } catch (err) {
-        console.error("Failed to fetch Discord status:", err);
-      }
-    }
-
-    fetchDiscordStatus();
-    setInterval(fetchDiscordStatus, 10000);
-  </script>
-</body>
-</html>
+          text.textContent = `listening to ${data.spotify.song.toLowerCase()
